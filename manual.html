@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Referencia — D&D 5.5e</title>
+<style>
+:root{
+  --bg:#121215; --panel:#1c1c21; --panel2:#232329; --border:#2e2e36;
+  --gold:#d4af37; --gold-light:#3a3420; --text:#e6e4e0; --muted:#8a877f;
+  --red:#c0392b; --green:#27ae60; --blue:#5a8fc5; --purple:#9b59b6;
+  --orange:#d68b3c; --cyan:#3cb8c0;
+  --shadow:0 4px 12px rgba(0,0,0,0.3);
+}
+body.light{
+  --bg:#f4f1ea; --panel:#ffffff; --panel2:#faf8f4; --border:#e2ddd2;
+  --gold:#b8860b; --gold-light:#f0e6c8; --text:#2c2a26; --muted:#8a857c;
+  --red:#c0392b; --green:#27ae60; --blue:#3b6e9c; --purple:#7d3c98;
+  --orange:#b8722d; --cyan:#2a8a91;
+  --shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--text); min-height:100vh;
+  padding:20px; font-size:14px; line-height:1.6;
+  transition:background .3s, color .3s;
+}
+.container{max-width:900px; margin:0 auto}
+h1{ text-align:center; color:var(--gold); font-family:'Georgia',serif; font-size:1.8rem; letter-spacing:1.5px; margin:8px 0 4px; font-weight:600; }
+.subtitle{ text-align:center; color:var(--muted); font-size:.9rem; margin-bottom:30px; font-style:italic; }
+h2{ color:var(--gold); font-family:'Georgia',serif; font-size:1.2rem; border-bottom:2px solid var(--border); padding-bottom:8px; margin-top:30px; display:flex; align-items:center; gap:8px; }
+h3{ color:var(--gold); font-size:1rem; margin:18px 0 8px; font-family:'Georgia',serif; }
+h4{ color:var(--text); font-size:.9rem; margin:12px 0 4px; }
+p{ margin:8px 0; }
+ul, ol{ padding-left:22px; margin:8px 0; }
+li{ margin:4px 0; }
+.card{ background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin-bottom:18px; box-shadow:var(--shadow); }
+.tag{ display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:12px; font-size:.7rem; font-weight:bold; background:var(--gold-light); color:var(--gold); margin-right:6px; }
+.tag.red{ background:rgba(192,57,43,.2); color:var(--red); }
+.tag.green{ background:rgba(39,174,96,.2); color:var(--green); }
+.tag.blue{ background:rgba(90,143,197,.2); color:var(--blue); }
+.tag.orange{ background:rgba(214,139,60,.2); color:var(--orange); }
+.tag.purple{ background:rgba(155,89,182,.2); color:var(--purple); }
+table{ width:100%; border-collapse:collapse; font-size:.85rem; margin:10px 0; }
+th, td{ padding:8px 10px; text-align:left; border-bottom:1px solid var(--border); }
+th{ color:var(--gold); font-family:'Georgia',serif; font-size:.78rem; text-transform:uppercase; letter-spacing:.5px; background:var(--panel2); }
+tr:hover{ background:var(--panel2); }
+.note{ background:var(--panel2); border-left:3px solid var(--gold); padding:10px 14px; border-radius:6px; margin:12px 0; font-size:.88rem; }
+.note.red{ border-left-color:var(--red); }
+.note.green{ border-left-color:var(--green); }
+.note.blue{ border-left-color:var(--blue); }
+.note.orange{ border-left-color:var(--orange); }
+.kbd{ display:inline-block; background:var(--panel2); border:1px solid var(--border); border-radius:4px; padding:1px 6px; font-family:monospace; font-size:.82rem; }
+.back-link{ display:inline-flex; align-items:center; gap:6px; color:var(--muted); text-decoration:none; font-size:.85rem; margin-bottom:20px; }
+.back-link:hover{ color:var(--gold); }
+.toc{ background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:14px 18px; margin-bottom:24px; }
+.toc h3{ margin-top:0; }
+.toc ol{ margin:0; padding-left:20px; }
+.toc a{ color:var(--text); text-decoration:none; }
+.toc a:hover{ color:var(--gold); }
+.theme-toggle{ position:fixed; bottom:16px; right:16px; width:42px; height:42px; border-radius:50%; background:var(--panel); border:1px solid var(--border); cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; z-index:100; box-shadow:var(--shadow); }
+.theme-toggle:hover{ border-color:var(--gold); transform:scale(1.1); }
+@media (max-width:600px){ body{padding:14px} h1{font-size:1.4rem} }
+</style>
+</head>
+<body>
+<div class="container">
+
+<a href="index.html" class="back-link">
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+  Volver al diario
+</a>
+
+<h1>Manual de Referencia — D&D 5.5e</h1>
+<p class="subtitle">Reglas clave implementadas en tu diario de campaña</p>
+
+<div class="toc">
+  <h3>Índice</h3>
+  <ol>
+    <li><a href="#maestrias">Maestrías de Arma</a></li>
+    <li><a href="#experiencia">Experiencia (XP)</a></li>
+    <li><a href="#inspiracion">Inspiración Heroica</a></li>
+    <li><a href="#pociones">Pociones como Acción Bonus</a></li>
+    <li><a href="#descanso">Descanso Largo</a></li>
+    <li><a href="#espacios">Espacios de Conjuro</a></li>
+    <li><a href="#dotes">Dotes (Feats)</a></li>
+    <li><a href="#subclase">Subclase a Nivel 3</a></li>
+    <li><a href="#desarmado">Golpe Desarmado (Agarrar / Empujar)</a></li>
+    <li><a href="#hechizos">Hechizos Actualizados (5.5e)</a></li>
+    <li><a href="#armas">Armas y Cálculo de Ataque</a></li>
+  </ol>
+</div>
+
+<!-- 1. MAESTRÍAS -->
+<div class="card" id="maestrias">
+  <h2>⚔️ Maestrías de Arma</h2>
+  <p>Las <b>maestrías de arma</b> son propiedades especiales que solo ciertas clases marciales pueden usar al nivel 1 (Bárbaro, Guerrero, Paladín, Explorador, Pícaro). Cada arma tiene una maestría asociada que se activa cuando impactas (o fallas, en el caso de Rozar).</p>
+  
+  <table>
+    <thead><tr><th>Maestría</th><th>Efecto</th><th>Armas típicas</th></tr></thead>
+    <tbody>
+      <tr><td><b>Hender</b></td><td>Al impactar, puedes atacar a otra criatura a 5 pies de la primera. No sumas tu modificador de característica al daño del segundo ataque.</td><td>Hacha grande, Alabarda</td></tr>
+      <tr><td><b>Rozar</b></td><td>Si <b>fallas</b> el ataque, el objetivo recibe daño igual a tu modificador de característica.</td><td>Espadón, Guja</td></tr>
+      <tr><td><b>Muesca</b></td><td>El ataque extra de dos armas ligeras se hace como parte de la acción de Ataque (libera la acción bonus).</td><td>Daga, Martillo ligero, Cimitarra</td></tr>
+      <tr><td><b>Empujar</b></td><td>Al impactar, empujas a la criatura 10 pies en línea recta alejándola de ti.</td><td>Garrote grande, Pica, Martillo de guerra</td></tr>
+      <tr><td><b>Socavar</b></td><td>Al impactar, el objetivo tiene desventaja en su siguiente tirada de ataque antes del inicio de tu próximo turno.</td><td>Maza, Lanza, Espada larga</td></tr>
+      <tr><td><b>Ralentizar</b></td><td>Al impactar y hacer daño, reduces la velocidad del objetivo en 10 pies hasta el inicio de tu próximo turno.</td><td>Garrote, Jabalina, Arco largo</td></tr>
+      <tr><td><b>Derribar</b></td><td>Al impactar, el objetivo hace salvación de CON (CD = 8 + tu mod. de ataque + tu competencia). Si falla, cae derribado.</td><td>Bastón, Hacha de batalla, Mazo</td></tr>
+      <tr><td><b>Vejar</b></td><td>Al impactar y hacer daño, ganas ventaja en tu siguiente ataque contra esa misma criatura antes del final de tu próximo turno.</td><td>Hacha de mano, Estoque, Arco corto</td></tr>
+    </tbody>
+  </table>
+  
+  <div class="note">
+    <b>En tu diario:</b> Al crear o editar un arma, selecciona la maestría en el desplegable. Al tocar el nombre del arma en la lista, se tirará automáticamente el ataque y el daño, y verás un recordatorio de la maestría con su descripción.
+  </div>
+</div>
+
+<!-- 2. EXPERIENCIA -->
+<div class="card" id="experiencia">
+  <h2>📈 Experiencia (XP)</h2>
+  <p>La 5.5e mantiene el sistema de puntos de experiencia. Tu diario calcula automáticamente tu nivel según la XP acumulada.</p>
+  
+  <table>
+    <thead><tr><th>Nivel</th><th>XP necesaria</th><th>Nivel</th><th>XP necesaria</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>0</td><td>11</td><td>85,000</td></tr>
+      <tr><td>2</td><td>300</td><td>12</td><td>100,000</td></tr>
+      <tr><td>3</td><td>900</td><td>13</td><td>120,000</td></tr>
+      <tr><td>4</td><td>2,700</td><td>14</td><td>140,000</td></tr>
+      <tr><td>5</td><td>6,500</td><td>15</td><td>165,000</td></tr>
+      <tr><td>6</td><td>14,000</td><td>16</td><td>195,000</td></tr>
+      <tr><td>7</td><td>23,000</td><td>17</td><td>225,000</td></tr>
+      <tr><td>8</td><td>34,000</td><td>18</td><td>265,000</td></tr>
+      <tr><td>9</td><td>48,000</td><td>19</td><td>305,000</td></tr>
+      <tr><td>10</td><td>64,000</td><td>20</td><td>355,000</td></tr>
+    </tbody>
+  </table>
+  
+  <div class="note green">
+    <b>En tu diario:</b> Introduce la XP en el campo correspondiente y pulsa "+ XP". La barra de progreso se actualiza y te muestra cuánto falta para el siguiente nivel.
+  </div>
+</div>
+
+<!-- 3. INSPIRACIÓN HEROICA -->
+<div class="card" id="inspiracion">
+  <h2>✨ Inspiración Heroica</h2>
+  <p>La Inspiración Heroica permite <b>repetir cualquier tirada de d20</b> inmediatamente después de tirarla. Debes quedarte con el <b>nuevo resultado</b>, aunque sea peor.</p>
+  
+  <h4>¿Cuándo se gana?</h4>
+  <ul>
+    <li>Al interpretar tu trasfondo, personalidad, ideal, vínculo o defecto de forma significativa.</li>
+    <li>Al hacer una contribución memorable a la historia.</li>
+    <li>Por reglas de clase o dotes específicas.</li>
+  </ul>
+  
+  <h4>¿Cómo se usa?</h4>
+  <ol>
+    <li>Activa el botón <span class="kbd">IH</span> en el panel de dados antes de tirar.</li>
+    <li>La app tirará dos veces y mostrará el segundo resultado como definitivo, tachando el primero.</li>
+    <li>La inspiración se consume al usarla.</li>
+  </ol>
+  
+  <div class="note purple">
+    <b>En tu diario:</b> El botón <b>IH</b> en la barra de dados activa el modo de repetición. Tras la tirada, se desactiva automáticamente.
+  </div>
+</div>
+
+<!-- 4. POCIONES -->
+<div class="card" id="pociones">
+  <h2>🧪 Pociones como Acción Bonus</h2>
+  <p>En 5.5e, <b>beber o administrar una poción</b> ahora es una <b>Acción Bonus</b> (antes era una acción completa). Esto agiliza el combate y permite curarte sin perder tu ataque principal.</p>
+  
+  <div class="note orange">
+    <b>En tu diario:</b> El botón <b>"Poción"</b> junto al panel de HP aplica una curación estándar de <b>2d4+2</b> y la registra automáticamente en el log como curación.
+  </div>
+</div>
+
+<!-- 5. DESCANSO LARGO -->
+<div class="card" id="descanso">
+  <h2>🌙 Descanso Largo</h2>
+  <p>Un descanso largo (8 horas) restaura:</p>
+  <ul>
+    <li>Todos los <b>Puntos de Vida</b> al máximo.</li>
+    <li>Todos los <b>espacios de conjuro</b> gastados.</li>
+    <li>La mitad de los <b>Dados de Golpe</b> gastados (mínimo 1).</li>
+    <li>Recuperas usos de habilidades de clase y dotes limitadas.</li>
+  </ul>
+  
+  <div class="note green">
+    <b>En tu diario:</b> El botón <b>"Descanso Largo"</b> restaura HP y todos los espacios de conjuro de un solo clic.
+  </div>
+</div>
+
+<!-- 6. ESPACIOS DE CONJURO -->
+<div class="card" id="espacios">
+  <h2>🔮 Espacios de Conjuro</h2>
+  <p>Los espacios de conjuro se gastan al lanzar hechizos de nivel 1 o superior. Se recuperan con un descanso largo.</p>
+  
+  <h4>Configuración en tu diario</h4>
+  <p>En la sección de Hechizos, introduce los espacios en el campo <b>"Espacios"</b> con el formato:</p>
+  <div class="note">
+    <span class="kbd">4/4 3/3 2/2</span> = Nv1: 4 espacios, Nv2: 3 espacios, Nv3: 2 espacios.
+  </div>
+  <p>El panel visual mostrará bolitas clicables. Haz clic en una bolita para marcarla como gastada; vuelve a hacer clic para desmarcarla.</p>
+  
+  <div class="note blue">
+    <b>Regla 5.5e:</b> Solo puedes lanzar <b>un hechizo con espacio por turno</b>. Los trucos no gastan espacio.
+  </div>
+</div>
+
+<!-- 7. DOTES -->
+<div class="card" id="dotes">
+  <h2>⭐ Dotes (Feats)</h2>
+  <p>En 5.5e las dotes son más centrales. Todo trasfondo otorga una <b>Dote de Origen</b> a nivel 1. Las dotes generales se obtienen a niveles 4, 8, 12, 16 y 19 (en lugar de una mejora de característica).</p>
+  
+  <h4>Tipos de dotes</h4>
+  <ul>
+    <li><b>Dotes de Origen:</b> Se obtienen del trasfondo a nivel 1 (ej. Alerta, Afortunado).</li>
+    <li><b>Dotes Generales:</b> A niveles 4, 8, 12, 16, 19 (puedes elegir entre dote o +2 a una característica).</li>
+    <li><b>Dotes de Estilo de Combate:</b> Algunas clases las otorgan.</li>
+    <li><b>Dotes Épicas:</b> A nivel 20 (en lugar de una mejora de característica).</li>
+  </ul>
+  
+  <div class="note">
+    <b>En tu diario:</b> La sección <b>Dotes</b> te permite añadir nombre, usos limitados y descripción. Ideal para trackear dotes como <i>Alerta</i> (+5 iniciativa), <i>Afortunado</i> (3 usos) o <i>Móvil</i>.
+  </div>
+</div>
+
+<!-- 8. SUBCLASE -->
+<div class="card" id="subclase">
+  <h2>🎭 Subclase a Nivel 3</h2>
+  <p>En 5.5e, <b>todas las clases eligen subclase al nivel 3</b> (antes algunas la elegían al 1 o al 2). Esto unifica la progresión y retrasa las decisiones importantes.</p>
+  
+  <h4>Ejemplos</h4>
+  <ul>
+    <li><b>Bárbaro:</b> Sendero del Berserker, Sendero del Árbol del Mundo, etc.</li>
+    <li><b>Guerrero:</b> Campeón, Maestro de Batalla, Caballero.</li>
+    <li><b>Mago:</b> Escuela de Evocación, Abjuración, Ilusión, etc.</li>
+    <li><b>Pícaro:</b> Asesino, Ladrón, Embaucador Arcano.</li>
+  </ul>
+  
+  <div class="note orange">
+    <b>En tu diario:</b> El campo <b>Subclase</b> muestra un aviso <b>(Nv 3+)</b> y resalta el borde en naranja cuando tu nivel es 3 o superior, recordándote que debes elegir subclase.
+  </div>
+</div>
+
+<!-- 9. GOLPE DESARMADO -->
+<div class="card" id="desarmado">
+  <h2>👊 Golpe Desarmado (Agarrar / Empujar)</h2>
+  <p>En 5.5e, el <b>Golpe Desarmado</b> unifica las reglas de ataque sin armas. Al impactar, puedes elegir entre:</p>
+  
+  <table>
+    <thead><tr><th>Opción</th><th>Efecto</th></tr></thead>
+    <tbody>
+      <tr><td><b>Dañar</b></td><td>Haces daño contundente igual a 1d4 + tu modificador de Fuerza (o Destreza si eres Monje).</td></tr>
+      <tr><td><b>Agarrar (Grapple)</b></td><td>El objetivo hace salvación de Fuerza o Destreza (CD = 8 + tu mod. + competencia). Si falla, queda agarrado.</td></tr>
+      <tr><td><b>Empujar (Shove)</b></td><td>El objetivo hace salvación de Fuerza o Destreza. Si falla, lo empujas 5 pies o lo derribas.</td></tr>
+    </tbody>
+  </table>
+  
+  <div class="note">
+    <b>En tu diario:</b> El botón <b>"Golpe Desarmado"</b> en la sección de Armas tira automáticamente el ataque y el daño (1d4 + mod), y te recuerda que puedes elegir entre Dañar, Agarrar o Empujar.
+  </div>
+</div>
+
+<!-- 10. HECHIZOS ACTUALIZADOS -->
+<div class="card" id="hechizos">
+  <h2>📖 Hechizos Actualizados (5.5e)</h2>
+  <p>Muchos hechizos han sido mejorados o modificados en 5.5e. Los más importantes para tu diario:</p>
+  
+  <table>
+    <thead><tr><th>Hechizo</th><th>Cambio en 5.5e</th></tr></thead>
+    <tbody>
+      <tr><td><b>Curar Heridas</b></td><td>Cura <b>2d8 + mod</b> (antes 1d8 + mod). Duplica los dados de curación.</td></tr>
+      <tr><td><b>Palabra Curativa</b></td><td>Cura <b>2d4 + mod</b> (antes 1d4 + mod). Sigue siendo acción bonus.</td></tr>
+      <tr><td><b>Bendición</b></td><td>Ya no requiere concentración en algunas variantes.</td></tr>
+      <tr><td><b>Escudo</b></td><td>+5 CA hasta el inicio de tu próximo turno (sin cambios).</td></tr>
+      <tr><td><b>Bola de Fuego</b></td><td>8d6 de daño (sin cambios, pero ahora escala mejor).</td></tr>
+      <tr><td><b>Misil Mágico</b></td><td>3 dardos de 1d4+1 (sin cambios).</td></tr>
+    </tbody>
+  </table>
+  
+  <div class="note blue">
+    <b>En tu diario:</b> Al añadir un hechizo, incluye en la descripción la nota de la versión 5.5e si aplica (ej. <i>"5.5e: cura 2d8 + mod"</i>).
+  </div>
+</div>
+
+<!-- 11. ARMAS -->
+<div class="card" id="armas">
+  <h2>🗡️ Armas y Cálculo de Ataque</h2>
+  <p>Tu diario calcula automáticamente el bonificador de ataque y el daño de cada arma según:</p>
+  
+  <h4>Bonificador de Ataque</h4>
+  <div class="note">
+    <b>Ataque = mod. de característica + competencia + bonif. manual</b>
+  </div>
+  <ul>
+    <li><b>Característica:</b> Fuerza para armas cuerpo a cuerpo, Destreza para armas a distancia. Si el arma tiene la propiedad <i>Finesse</i>, usa la mejor de las dos.</li>
+    <li><b>Competencia:</b> Se suma si marcas la casilla "Competencia" en el arma.</li>
+    <li><b>Bonif. manual:</b> Campo libre para bonificadores mágicos (ej. +1 de un arma mágica).</li>
+  </ul>
+  
+  <h4>Daño</h4>
+  <div class="note">
+    <b>Daño = fórmula del arma + mod. de característica</b>
+  </div>
+  <p>Introduce el daño base en el campo (ej. <span class="kbd">1d6</span> o <span class="kbd">1d8+2</span>). La app sumará el modificador de característica automáticamente.</p>
+  
+  <h4>Tirada rápida</h4>
+  <p>Haz <b>clic en el nombre del arma</b> en la lista para tirar automáticamente:</p>
+  <ul>
+    <li>El ataque (1d20 + bonif).</li>
+    <li>El daño (fórmula + mod).</li>
+    <li>Un recordatorio de la maestría si tiene una asignada.</li>
+    <li>La descripción del arma si la has escrito.</li>
+  </ul>
+  
+  <div class="note orange">
+    <b>Tip 5.5e:</b> Puedes <b>desenvainar un arma como parte del mismo ataque</b>. No necesitas acción bonus para cambiar de arma entre ataques.
+  </div>
+</div>
+
+<div class="note" style="text-align:center; margin-top:30px;">
+  <b>Manual generado para tu Diario de Campaña D&D 5.5e</b><br>
+  <small style="color:var(--muted)">Consulta este manual cuando tengas dudas en mesa. Todas las reglas aquí descritas están implementadas en la app.</small>
+</div>
+
+</div>
+
+<button class="theme-toggle" onclick="toggleTema()" title="Cambiar tema">
+  <svg id="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/><line x1="1" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="23" y2="12"/></svg>
+  <svg id="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+
+<script>
+const KEY_TEMA = 'dnd_tema';
+function aplicarTema(tema){
+  const sol = document.getElementById('icon-sun'); const luna = document.getElementById('icon-moon');
+  if(tema === 'light'){ document.body.classList.add('light'); sol.style.display='none'; luna.style.display='block'; }
+  else { document.body.classList.remove('light'); luna.style.display='none'; sol.style.display='block'; }
+}
+function toggleTema(){
+  const esClaro = document.body.classList.contains('light'); const nuevo = esClaro ? 'dark' : 'light';
+  aplicarTema(nuevo); localStorage.setItem(KEY_TEMA, nuevo);
+}
+(function init(){
+  const t = localStorage.getItem(KEY_TEMA);
+  aplicarTema(t === 'light' ? 'light' : 'dark');
+})();
+</script>
+</body>
+</html>

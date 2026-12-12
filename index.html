@@ -9,383 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="D&D Diario">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diario de Campaña D&D 5e</title>
-<style>
-:root{
-  --bg:#121215; --panel:#1c1c21; --panel2:#232329; --border:#2e2e36;
-  --gold:#d4af37; --gold-light:#3a3420; --text:#e6e4e0; --muted:#8a877f;
-  --red:#c0392b; --green:#27ae60; --blue:#5a8fc5; --purple:#9b59b6;
-  --placeholder:#5c5a55; --focus-bg:#2a2a32;
-  --shadow:0 4px 12px rgba(0,0,0,0.3);
-  --shadow-hover:0 6px 16px rgba(0,0,0,0.4);
-  --orange:#d68b3c; --cyan:#3cb8c0;
-  --sidebar-w:64px;
-}
-body.light{
-  --bg:#f4f1ea; --panel:#ffffff; --panel2:#faf8f4; --border:#e2ddd2;
-  --gold:#b8860b; --gold-light:#f0e6c8; --text:#2c2a26; --muted:#8a857c;
-  --red:#c0392b; --green:#27ae60; --blue:#3b6e9c; --purple:#7d3c98;
-  --placeholder:#b0aca2; --focus-bg:#ffffff;
-  --shadow:0 4px 12px rgba(0,0,0,0.08);
-  --shadow-hover:0 6px 16px rgba(0,0,0,0.12);
-  --orange:#b8722d; --cyan:#2a8a91;
-}
-*{box-sizing:border-box}
-body{
-  margin:0; font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
-  background:var(--bg); color:var(--text); min-height:100vh;
-  padding:0; padding-left:var(--sidebar-w); font-size:14px; line-height:1.5;
-  transition:background .3s, color .3s;
-}
-.icon{display:inline-block;vertical-align:middle;flex-shrink:0}
-
-/* SIDEBAR */
-.sidebar{
-  position:fixed; left:0; top:0; bottom:0; width:var(--sidebar-w);
-  background:var(--panel); border-right:1px solid var(--border);
-  display:flex; flex-direction:column; align-items:center;
-  padding:12px 0; gap:8px; z-index:200;
-}
-.sidebar-logo{
-  width:40px; height:40px; display:flex; align-items:center; justify-content:center;
-  color:var(--gold); margin-bottom:12px;
-}
-.sidebar-btn{
-  width:44px; height:44px; border-radius:10px; background:transparent; border:1px solid transparent;
-  color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center;
-  transition:.2s; padding:0; position:relative;
-}
-.sidebar-btn:hover{ color:var(--text); background:var(--panel2); }
-.sidebar-btn.active{ color:var(--gold); background:var(--gold-light); border-color:var(--gold); }
-.sidebar-btn svg{ width:22px; height:22px; }
-.sidebar-spacer{ flex:1; }
-.sidebar-btn .tooltip{
-  position:absolute; left:calc(100% + 8px); top:50%; transform:translateY(-50%);
-  background:var(--panel); border:1px solid var(--border); color:var(--text);
-  padding:6px 10px; border-radius:6px; font-size:.75rem; white-space:nowrap;
-  opacity:0; pointer-events:none; transition:.2s; z-index:300;
-  box-shadow:var(--shadow); font-weight:600;
-}
-.sidebar-btn:hover .tooltip{ opacity:1; }
-
-/* MAIN */
-.main{ padding:20px 24px 80px; max-width:1100px; margin:0 auto; }
-h1{ text-align:left; color:var(--gold); font-family:'Georgia',serif; font-size:1.5rem; letter-spacing:1px; margin:0 0 4px; font-weight:600; }
-.subtitle{ color:var(--muted); font-size:.8rem; margin:0 0 20px; font-style:italic; }
-
-.card{
-  background:var(--panel); border:1px solid var(--border); border-radius:12px;
-  padding:16px 18px; margin-bottom:16px; box-shadow:var(--shadow);
-  transition:box-shadow .3s;
-}
-.card:hover { box-shadow:var(--shadow-hover); }
-.card h2{ margin:0 0 12px; font-size:.95rem; color:var(--gold); border-bottom:1px solid var(--border); padding-bottom:8px; font-family:'Georgia',serif; font-weight:600; letter-spacing:0.5px; display:flex; align-items:center; gap:8px; }
-
-label{ display:block; font-size:.72rem; color:var(--muted); margin:6px 0 3px; font-weight:600; text-transform:uppercase; letter-spacing:0.3px; }
-input,textarea,select{
-  width:100%; padding:7px 10px; background:var(--panel2); border:1px solid var(--border);
-  border-radius:6px; color:var(--text); font-family:inherit; font-size:.88rem; transition:.2s;
-}
-input::placeholder,textarea::placeholder{ color:var(--placeholder); font-style:italic; }
-input:focus,textarea:focus,select:focus{ outline:none; border-color:var(--gold); background:var(--focus-bg); box-shadow:0 0 0 2px rgba(212, 175, 55, 0.2); }
-textarea{resize:vertical; min-height:54px}
-
-.row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
-.row3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px}
-.row4{display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px}
-
-button{
-  cursor:pointer; border:none; border-radius:6px; padding:7px 14px;
-  font-weight:600; font-size:.82rem; transition:.15s; font-family:inherit;
-  letter-spacing:0.3px; display:inline-flex; align-items:center; justify-content:center; gap:6px;
-}
-button:active { transform:scale(0.97); }
-.btn-gold{background:var(--gold); color:#121215; box-shadow:0 2px 4px rgba(212, 175, 55, 0.2);}
-.btn-gold:hover{filter:brightness(1.1); box-shadow:0 4px 8px rgba(212, 175, 55, 0.4);}
-.btn-red{background:transparent; color:var(--red); border:1px solid transparent}
-.btn-red:hover{background:rgba(192,57,43,.15); border-color:rgba(192,57,43,.3)}
-.btn-blue{background:var(--panel2); color:var(--blue); border:1px solid var(--border); font-weight:600}
-.btn-blue:hover{border-color:var(--blue); background:rgba(90, 143, 197, 0.1);}
-.btn-green{background:transparent; color:var(--green); border:1px solid var(--green);}
-.btn-green:hover{background:rgba(39,174,96,.15);}
-.btn-ghost{
-  background:transparent; color:var(--muted); border:1px solid var(--border);
-  cursor:pointer; border-radius:6px; padding:7px 14px;
-  font-weight:600; font-size:.82rem; transition:.15s; font-family:inherit; text-align:center;
-  user-select: none;
-}
-.btn-ghost:hover{color:var(--text); border-color:var(--gold); background:var(--panel2);}
-.btn-ghost:active { transform:scale(0.97); }
-.btn-ghost:focus{outline:none; box-shadow:none;}
-.btn-sm{padding:5px 10px; font-size:.75rem}
-.btn-icon{padding:5px 7px}
-.btn-icon svg{ width:14px; height:14px; }
-.actions{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; align-items:center}
-.footer{display:flex; align-items:center; gap:10px; margin-top:8px; min-height:18px}
-#saved{color:var(--green); font-size:.78rem; margin-left:auto; font-weight:600;}
-
-.char-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px}
-.char-card{
-  background:var(--panel2); border:1px solid var(--border); border-radius:10px;
-  padding:14px; cursor:pointer; transition:.2s; position:relative;
-  box-shadow:0 2px 6px rgba(0,0,0,0.1);
-}
-.char-card:hover{border-color:var(--gold); transform:translateY(-2px); box-shadow:var(--shadow-hover);}
-.char-card .del{position:absolute; top:8px; right:8px; padding:3px 7px; font-size:.7rem}
-.char-card h3{margin:0 0 4px; color:var(--gold); font-size:1rem; padding-right:26px; font-family:'Georgia',serif; font-weight:600}
-.char-card .cls{color:var(--muted); font-size:.8rem; margin-bottom:8px}
-.char-card .coin{ display:inline-flex; align-items:center; gap:3px; font-size:.72rem; background:var(--gold-light); color:var(--gold); border-radius:12px; padding:2px 8px; margin:2px 4px 0 0; font-weight:600; }
-.char-card .hp{font-size:.8rem; margin-top:8px; color:var(--muted); font-weight:500; display:flex; align-items:center; gap:4px;}
-
-.char-header{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; min-height:20px}
-.char-header h2{margin:0; border:none; padding:0; font-size:1.25rem; color:var(--gold); font-family:'Georgia',serif; min-height:1.4em; letter-spacing:0.5px;}
-
-/* COMPACT SECTIONS */
-.section{margin-top:16px}
-.section-header{
-  display:flex; align-items:center; justify-content:space-between; gap:8px;
-  padding:8px 0; cursor:pointer; user-select:none;
-  border-bottom:1px solid var(--border); margin-bottom:10px;
-}
-.section-header h3{
-  margin:0; color:var(--gold); font-size:.85rem; font-family:'Georgia',serif;
-  font-weight:600; letter-spacing:.5px; display:flex; align-items:center; gap:8px;
-}
-.section-header .chevron{
-  transition:transform .25s; color:var(--muted); width:16px; height:16px;
-}
-.section.collapsed .section-header .chevron{ transform:rotate(-90deg); }
-.section-body{ overflow:hidden; transition:max-height .3s ease, opacity .2s; }
-.section.collapsed .section-body{ max-height:0; opacity:0; }
-
-/* HP + LOG compactos */
-.hp-block{
-  display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;
-}
-.hp-panel{
-  background:var(--panel2); border:1px solid var(--border); border-radius:10px;
-  padding:12px;
-}
-.hp-panel h4{
-  margin:0 0 8px; font-size:.78rem; color:var(--gold); font-family:'Georgia',serif;
-  text-transform:uppercase; letter-spacing:.5px; font-weight:600;
-}
-.hp-fields { display:flex; gap:8px; align-items:flex-end; margin-bottom:8px; }
-.hp-field { flex:1; }
-.hp-field label { margin:0 0 2px; font-size:.65rem; }
-.hp-field input { width:100%; text-align:center; padding:5px; font-weight:bold; font-size:1rem; }
-.hp-field input.hp-actual { color:var(--green); }
-.hp-field input.hp-max { color:var(--gold); }
-.hp-bar-container { height:14px; background:var(--panel); border-radius:7px; overflow:hidden; position:relative; border:1px solid var(--border); margin-bottom:6px; }
-.hp-bar-fill { height:100%; background:linear-gradient(90deg, var(--red), var(--orange)); transition:width .4s, background .4s; border-radius:6px; }
-.hp-bar-fill.high { background:linear-gradient(90deg, var(--green), var(--cyan)); }
-.hp-bar-fill.medium { background:linear-gradient(90deg, var(--orange), var(--gold)); }
-.hp-bar-fill.low { background:linear-gradient(90deg, var(--red), var(--orange)); }
-.hp-bar-fill.dead { background:var(--red); }
-.hp-adjust { display:flex; gap:4px; justify-content:center; }
-.hp-adjust button { padding:4px 8px; font-size:.72rem; }
-
-.log-compact .log-list { max-height:140px; font-size:.78rem; }
-.log-compact .log-list li { padding:6px 8px; }
-.log-form { display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap; align-items:flex-end; }
-.log-form select { flex:0 0 90px; }
-.log-form input[type="number"] { flex:0 0 60px; }
-.log-form input[type="text"] { flex:1; min-width:80px; }
-.log-form button { flex:0 0 auto; }
-
-/* STATS compactas */
-.stats-grid { display:grid; grid-template-columns:repeat(6, 1fr); gap:8px; margin-bottom:8px; }
-.stat-box { background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:6px; text-align:center; }
-.stat-box label { margin:0 0 2px; font-size:.62rem; }
-.stat-box input { text-align:center; padding:3px; font-size:1rem; font-weight:bold; background:transparent; border:none; border-bottom:2px solid var(--border); border-radius:0; }
-.stat-box input:focus { border-bottom-color:var(--gold); box-shadow:none; }
-.stat-box .sub { font-size:.85rem; color:var(--gold); font-weight:bold; display:block; }
-
-/* SKILLS compactas */
-.skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; }
-.skill-item { display: flex; align-items: center; justify-content: space-between; background: var(--panel2); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; }
-.skill-item label { margin: 0; font-size: 0.75rem; color: var(--text); flex: 1; text-transform:none; letter-spacing:0; }
-.skill-item input[type="checkbox"]{ width:16px; margin-right:4px; }
-.skill-item input[type="text"] { width: 42px; text-align: center; padding: 2px 4px; font-size: 0.8rem; font-weight:bold; background:transparent; border:none; border-bottom:1px solid var(--border); border-radius:0; }
-.skill-item input:focus { border-bottom-color:var(--gold); box-shadow:none; }
-
-/* ITEMS compactos - una línea */
-.item-list{list-style:none; margin:0; padding:0}
-.item-list li{
-  background:var(--panel2); border:1px solid var(--border); border-radius:6px;
-  padding:6px 10px; margin-bottom:5px; display:flex; justify-content:space-between;
-  align-items:center; gap:8px; transition:.15s; font-size:.85rem;
-}
-.item-list li:hover { border-color:var(--muted); }
-.item-list li .item-body{flex:1; min-width:0; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
-.item-list li .item-name{font-size:.85rem; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:60%;}
-.item-list li .item-meta{font-size:.72rem; color:var(--muted); display:inline-flex; gap:6px;}
-.item-list li .item-meta span{ background:var(--panel); padding:1px 6px; border-radius:4px; }
-.item-list li .item-actions{display:flex; gap:4px; align-items:center; flex-shrink:0;}
-.item-list li .item-actions button{ padding:3px 6px; }
-.item-list li .item-actions button svg{ width:12px; height:12px; }
-
-.item-form { display:none; background:var(--panel); border:1px solid var(--gold); border-radius:8px; padding:10px; margin-bottom:8px; }
-.item-form.active { display:block; }
-.item-form h4 { margin:0 0 8px; color:var(--gold); font-size:.8rem; font-family:'Georgia',serif; }
-.item-form .form-row { display:flex; gap:6px; flex-wrap:wrap; align-items:flex-end; margin-bottom:6px; }
-.item-form .form-row:last-child { margin-bottom:0; }
-.item-form .field-mini{flex:1; min-width:80px}
-.item-form .field-mini label{margin:0 0 2px; font-size:.65rem}
-.item-form input, .item-form select{width:100%; font-size:.82rem; padding:5px 7px}
-.item-form .narrow{flex:0 0 70px; min-width:50px}
-.item-form .desc-field{flex:2 1 160px}
-.item-form-actions { display:flex; gap:6px; justify-content:flex-end; margin-top:8px; }
-
-.item-add-btn{
-  width:100%; padding:7px; background:transparent; border:1px dashed var(--border);
-  color:var(--muted); border-radius:6px; font-size:.78rem; font-weight:600;
-  display:flex; align-items:center; justify-content:center; gap:4px; margin-top:6px;
-}
-.item-add-btn:hover{ color:var(--gold); border-color:var(--gold); background:var(--gold-light); }
-
-.empty{text-align:center; color:var(--muted); padding:14px; font-style:italic; font-size:.8rem}
-
-.stats-note{font-size:.75rem; color:var(--muted); margin-top:8px; font-style:italic; line-height:1.4;}
-
-/* LOG */
-.log-list { max-height: 180px; overflow-y:auto; font-size:.8rem; background:var(--panel2); border:1px solid var(--border); border-radius:6px; padding:0; margin:0; list-style:none; }
-.log-list li { display:flex; justify-content:space-between; padding:6px 8px; border-bottom:1px solid var(--border); align-items:center; gap:6px; }
-.log-list li:last-child { border-bottom:none; }
-.log-list .log-dmg { color:var(--red); font-weight:bold; font-size:.85rem; }
-.log-list .log-heal { color:var(--green); font-weight:bold; font-size:.85rem; }
-.log-list .btn-del-log { background:transparent; color:var(--muted); border:none; cursor:pointer; font-size:.85rem; padding:1px 5px; border-radius:3px; }
-.log-list .btn-del-log:hover { color:var(--red); background:rgba(192,57,43,.15); }
-
-/* DADOS */
-.dice-area { display:flex; flex-direction:column; gap:16px; }
-.dice-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-.dice-buttons { display:flex; gap:6px; flex-wrap:wrap; flex:1; }
-.btn-dice {
-  background:var(--panel2); border:1px solid var(--border); color:var(--text);
-  padding:8px 12px; font-size:.85rem; border-radius:8px; font-weight:bold; transition:.2s;
-  min-width:44px;
-}
-.btn-dice:hover { border-color:var(--gold); transform:translateY(-2px); }
-.btn-dice.active { background:var(--gold); color:#121215; border-color:var(--gold); box-shadow:0 0 12px rgba(212, 175, 55, 0.4); }
-
-.btn-mod-small {
-  padding:6px 10px; font-size:.8rem; min-width:44px;
-}
-.btn-mod-small.active-normal { background:var(--blue); color:#fff; border-color:var(--blue); }
-.btn-mod-small.active-ventaja { background:var(--green); color:#fff; border-color:var(--green); }
-.btn-mod-small.active-desventaja { background:var(--red); color:#fff; border-color:var(--red); }
-.btn-mod-small.active-pct { background:var(--purple); color:#fff; border-color:var(--purple); }
-
-.dice-count { display:flex; align-items:center; gap:8px; background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:8px 12px; }
-.dice-count label { margin:0; white-space:nowrap; font-size:.75rem; }
-.dice-count input { width:60px; text-align:center; font-weight:bold; font-size:1rem; padding:4px; }
-
-.dice-scroller {
-  display:flex; gap:8px; overflow-x:auto; padding:8px 4px 12px;
-  scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
-  scrollbar-width:thin;
-}
-.dice-scroller::-webkit-scrollbar { height:6px; }
-.dice-scroller::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
-.dice-chip {
-  flex:0 0 auto; width:52px; height:52px; border-radius:10px;
-  background:var(--panel2); border:2px solid var(--border);
-  display:flex; align-items:center; justify-content:center;
-  font-size:1rem; font-weight:bold; color:var(--text); cursor:pointer;
-  scroll-snap-align:center; transition:.2s; user-select:none;
-}
-.dice-chip:hover { border-color:var(--gold); transform:translateY(-2px); }
-.dice-chip.selected { background:var(--gold-light); border-color:var(--gold); color:var(--gold); box-shadow:0 0 12px rgba(212,175,55,.4); }
-
-.dice-resultado {
-  background:var(--panel2); border:2px solid var(--border); border-radius:16px;
-  padding:30px 20px; text-align:center; transition:.3s;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  min-height: 160px; position:relative; overflow:hidden;
-  box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
-}
-.dice-resultado.rolling { border-color:var(--gold); }
-.dice-resultado.natural-20 { border-color:var(--green); box-shadow:0 0 30px rgba(39, 174, 96, 0.4); background:rgba(39, 174, 96, 0.05); }
-.dice-resultado.natural-1 { border-color:var(--red); box-shadow:0 0 30px rgba(192, 57, 43, 0.4); background:rgba(192, 57, 43, 0.05); }
-.dice-resultado.con-ventaja { border-color:var(--green); }
-.dice-resultado.con-desventaja { border-color:var(--red); }
-
-@keyframes diceRoll {
-  0% { transform: rotate(0deg) scale(0.4) translateY(-30px); opacity:0; }
-  20% { transform: rotate(180deg) scale(1.3) translateY(0); opacity:1; }
-  40% { transform: rotate(360deg) scale(0.8) translateY(-10px); }
-  60% { transform: rotate(540deg) scale(1.15) translateY(0); }
-  80% { transform: rotate(680deg) scale(0.95) translateY(-4px); }
-  100% { transform: rotate(720deg) scale(1) translateY(0); }
-}
-@keyframes diceShake {
-  0%,100% { transform: translateX(0) rotate(0deg); }
-  25% { transform: translateX(-8px) rotate(-8deg); }
-  50% { transform: translateX(8px) rotate(8deg); }
-  75% { transform: translateX(-5px) rotate(-5deg); }
-}
-@keyframes dicePulse {
-  0%,100% { box-shadow: inset 0 0 20px rgba(212,175,55,0.1); }
-  50% { box-shadow: inset 0 0 40px rgba(212,175,55,0.4); }
-}
-.dice-resultado.rolling { animation: dicePulse 0.4s ease infinite; }
-.dice-resultado.rolling .dice-num { animation: diceShake 0.35s ease infinite; color:var(--gold); }
-.dice-resultado.rolling .dice-detail { opacity: 0.6; }
-.dice-resultado.landed .dice-num { animation: diceRoll 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
-
-.dice-num { font-size:4rem; font-weight:bold; color:var(--gold); line-height:1; margin-bottom:8px; font-family:'Georgia',serif; text-shadow:0 4px 8px rgba(0,0,0,0.3); }
-.dice-detail { font-size:.85rem; color:var(--muted); text-align:center; font-weight:500; }
-.dice-detail .descartada { text-decoration:line-through; color:var(--red); opacity:.7; }
-.dice-detail .elegida { color:var(--gold); font-weight:bold; }
-
-.btn-lanzar { padding:14px; font-size:1.1rem; font-weight:bold; text-transform:uppercase; letter-spacing:2px; border-radius:10px; width:100%; box-shadow:0 4px 12px rgba(212, 175, 55, 0.3); }
-.btn-lanzar:hover { box-shadow:0 6px 20px rgba(212, 175, 55, 0.5); transform:translateY(-2px); }
-.btn-lanzar:disabled { opacity:.6; cursor:not-allowed; transform:none; }
-
-/* STATS TABLE */
-.summary-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:8px; margin-bottom:12px; }
-.summary-card { background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:10px; text-align:center; }
-.summary-card .sc-value { font-size:1.2rem; font-weight:bold; color:var(--gold); font-family:'Georgia',serif; line-height:1; }
-.summary-card .sc-label { font-size:.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-top:4px; }
-
-.stats-scroll{ overflow-x:auto; border:1px solid var(--border); border-radius:8px; margin-top:8px; }
-.stats-table{width:100%; min-width:600px; border-collapse:collapse; font-size:.8rem}
-.stats-table th, .stats-table td{ padding:8px 10px; text-align:left; border-bottom:1px solid var(--border); white-space:nowrap; }
-.stats-table th{ color:var(--gold); font-family:'Georgia',serif; font-size:.72rem; text-transform:uppercase; letter-spacing:.5px; background:var(--panel2); font-weight:600; }
-.stats-table td.num{text-align:right; font-variant-numeric:tabular-nums}
-.stats-table .rank{ display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:var(--border); color:var(--muted); font-size:.68rem; font-weight:700; margin-right:4px; }
-.stats-table .rank.gold{background:var(--gold); color:#121215;}
-.stats-table .rank.silver{background:#a8a8a8; color:#121215}
-.stats-table .rank.bronze{background:#b87333; color:#fff}
-.stats-table .total-dinero{color:var(--gold); font-weight:600}
-
-.hidden{display:none}
-.badge { display:inline-flex; align-items:center; gap:3px; padding:2px 6px; border-radius:4px; font-size:.65rem; font-weight:bold; background:var(--purple); color:#fff; margin-left:4px; }
-.badge-cantrip { background:var(--blue); }
-.badge-level1 { background:var(--purple); }
-
-/* THEME TOGGLE */
-.theme-toggle{
-  position:fixed; bottom:16px; right:16px; width:42px; height:42px;
-  border-radius:50%; background:var(--panel); border:1px solid var(--border);
-  cursor:pointer; display:flex; align-items:center; justify-content:center;
-  padding:0; transition:.2s; z-index:100; box-shadow:var(--shadow);
-}
-.theme-toggle:hover{ border-color:var(--gold); transform:scale(1.1); }
-
-@media (max-width:700px){
-  body{ padding-left:0; padding-bottom:64px; }
-  .sidebar{ flex-direction:row; top:auto; bottom:0; right:0; width:100%; height:56px; padding:0 8px; justify-content:space-around; border-right:none; border-top:1px solid var(--border); }
-  .sidebar-logo{ display:none; }
-  .sidebar-btn{ width:44px; height:44px; }
-  .sidebar-btn .tooltip{ display:none; }
-  .main{ padding:14px 14px 80px; }
-  .hp-block{ grid-template-columns:1fr; }
-  .row3,.row4{grid-template-columns:1fr 1fr}
-  .stats-grid {grid-template-columns:repeat(3, 1fr);}
-}
-</style>
+<title>Diario de Campaña D&D 5.5e</title>
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
@@ -409,9 +34,13 @@ button:active { transform:scale(0.97); }
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
     <span class="tooltip">Copia de seguridad</span>
   </button>
+  <a href="manual.html" class="sidebar-btn" style="text-decoration:none;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span class="tooltip">Manual</span>
+  </a>
   <div class="sidebar-spacer"></div>
   <button class="sidebar-btn" onclick="toggleTema()">
-    <svg id="icon-sun-sb" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/><line x1="1" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="23" y2="12"/><line x1="4.2" y1="4.2" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.8" y2="19.8"/><line x1="4.2" y1="19.8" x2="6.3" y2="17.7"/><line x1="17.7" y1="6.3" x2="19.8" y2="4.2"/></svg>
+    <svg id="icon-sun-sb" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/><line x1="1" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="23" y2="12"/></svg>
     <svg id="icon-moon-sb" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     <span class="tooltip">Cambiar tema</span>
   </button>
@@ -420,7 +49,7 @@ button:active { transform:scale(0.97); }
 <main class="main">
   <div id="tab-personajes">
     <div id="vista-lista">
-      <h1>Diario de Campaña D&D 5e</h1>
+      <h1>Diario de Campaña D&D 5.5e</h1>
       <p class="subtitle">Hoja de personaje completa, equipo y estadísticas</p>
       <div class="actions">
         <button class="btn-gold" onclick="nuevoPersonaje()">
@@ -431,6 +60,10 @@ button:active { transform:scale(0.97); }
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Cargar Ejemplo
         </button>
+        <a href="manual.html" class="btn-ghost" style="text-decoration:none;">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Manual
+        </a>
       </div>
       <div class="card">
         <h2>
@@ -461,16 +94,35 @@ button:active { transform:scale(0.97); }
         <div class="char-header"><h2 id="det-nombre"></h2></div>
         
         <div class="row4" style="margin-top:10px">
-          <div><label>Nombre</label><input id="det-nombre-input" oninput="actualizarPersonaje()"></div>
-          <div><label>Clase</label><input id="det-clase" oninput="actualizarPersonaje()"></div>
-          <div><label>Nivel</label><input id="det-nivel" type="number" min="1" max="20" oninput="actualizarPersonaje()"></div>
-          <div><label>Raza</label><input id="det-raza" oninput="actualizarPersonaje()"></div>
+          <div><label>Nombre</label><input id="det-nombre-input" oninput="actualizarPersonaje('nombre-input')"></div>
+          <div><label>Clase</label><input id="det-clase" oninput="actualizarPersonaje('clase')"></div>
+          <div><label>Subclase <span id="subclase-hint" style="color:var(--orange); font-size:.65rem; display:none;">(Nv 3+)</span></label><input id="det-subclase" placeholder="Nv 3+" oninput="actualizarPersonaje('subclase')"></div>
+          <div><label>Nivel</label><input id="det-nivel" type="number" min="1" max="20" oninput="actualizarPersonaje('nivel'); actualizarSubclaseHint()"></div>
         </div>
         <div class="row4" style="margin-top:4px">
-          <div><label>CA</label><input id="det-ca" oninput="actualizarPersonaje()"></div>
-          <div><label>Iniciativa</label><input id="det-iniciativa" oninput="actualizarPersonaje()"></div>
-          <div><label>Bonif. Prof.</label><input id="det-prof" oninput="actualizarPersonaje(); calcularModificadores()"></div>
-          <div><label>Velocidad</label><input id="det-speed" oninput="actualizarPersonaje()"></div>
+          <div><label>Especie</label><input id="det-raza" oninput="actualizarPersonaje('raza')"></div>
+          <div><label>Trasfondo</label><input id="det-trasfondo" oninput="actualizarPersonaje('trasfondo')"></div>
+          <div><label>Dote de Origen</label><input id="det-dote-origen" oninput="actualizarPersonaje('dote-origen')"></div>
+          <div><label>Alineamiento</label><input id="det-alineamiento" oninput="actualizarPersonaje('alineamiento')"></div>
+        </div>
+        <div class="row4" style="margin-top:4px">
+          <div><label>CA</label><input id="det-ca" oninput="actualizarPersonaje('ca')"></div>
+          <div><label>Iniciativa</label><input id="det-iniciativa" oninput="actualizarPersonaje('iniciativa')"></div>
+          <div><label>Bonif. Prof.</label><input id="det-prof" oninput="actualizarPersonaje('prof'); calcularModificadores()"></div>
+          <div><label>Velocidad</label><input id="det-speed" oninput="actualizarPersonaje('speed')"></div>
+        </div>
+
+        <div class="xp-block">
+          <div class="xp-info">
+            <span>Nivel <b id="xp-nivel-actual">1</b></span>
+            <span>XP: <b id="xp-total">0</b> / <b id="xp-next">300</b></span>
+          </div>
+          <div class="xp-bar-container"><div class="xp-bar-fill" id="xp-bar-fill" style="width:0%"></div></div>
+          <div class="xp-controls">
+            <input id="xp-input" type="number" min="1" placeholder="XP" style="max-width:100px">
+            <button class="btn-gold btn-sm" onclick="agregarXP()">+ XP</button>
+            <button class="btn-ghost btn-sm" onclick="resetXP()">Reset</button>
+          </div>
         </div>
 
         <div class="hp-block">
@@ -487,6 +139,8 @@ button:active { transform:scale(0.97); }
               <button class="btn-ghost btn-sm" onclick="ajustarHP(1)" style="color:var(--green); border-color:var(--green);">+1</button>
               <button class="btn-ghost btn-sm" onclick="ajustarHP(5)" style="color:var(--green); border-color:var(--green);">+5</button>
               <button class="btn-green btn-sm" onclick="restaurarHP()">Max</button>
+              <button class="btn-green btn-sm" onclick="pocionBonus()" title="Poción como acción bonus (5.5e)">Poción</button>
+              <button class="btn-ghost btn-sm" onclick="descansoLargo()" title="Restaura HP y espacios">Descanso Largo</button>
             </div>
           </div>
 
@@ -511,24 +165,19 @@ button:active { transform:scale(0.97); }
         </div>
       </div>
 
-      <!-- SECCIONES COLAPSABLES -->
-      
       <div class="card section collapsed" id="sec-stats">
         <div class="section-header" onclick="toggleSection('sec-stats')">
-          <h3>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-            Estadísticas (Atributos, Salvaciones, Habilidades)
-          </h3>
+          <h3><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Estadísticas (Atributos, Salvaciones, Habilidades)</h3>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="section-body">
           <div class="stats-grid">
-            <div class="stat-box"><label>FUE</label><input id="det-str" oninput="actualizarPersonaje(); calcularModificadores()"><span class="sub" id="mod-str">+0</span></div>
-            <div class="stat-box"><label>DES</label><input id="det-dex" oninput="actualizarPersonaje(); calcularModificadores()"><span class="sub" id="mod-dex">+0</span></div>
-            <div class="stat-box"><label>CON</label><input id="det-con" oninput="actualizarPersonaje(); calcularModificadores()"><span class="sub" id="mod-con">+0</span></div>
-            <div class="stat-box"><label>INT</label><input id="det-int" oninput="actualizarPersonaje(); calcularModificadores()"><span class="sub" id="mod-int">+0</span></div>
-            <div class="stat-box"><label>SAB</label><input id="det-wis" oninput="actualizarPersonaje(); calcularModificadores()"><span class="sub" id="mod-wis">+0</span></div>
-            <div class="stat-box"><label>CAR</label><input id="det-cha" oninput="actualizarPersonaje(); calcularModificadores()"><span class="sub" id="mod-cha">+0</span></div>
+            <div class="stat-box"><label>FUE</label><input id="det-str" oninput="actualizarPersonaje('str'); calcularModificadores()"><span class="sub" id="mod-str">+0</span></div>
+            <div class="stat-box"><label>DES</label><input id="det-dex" oninput="actualizarPersonaje('dex'); calcularModificadores()"><span class="sub" id="mod-dex">+0</span></div>
+            <div class="stat-box"><label>CON</label><input id="det-con" oninput="actualizarPersonaje('con'); calcularModificadores()"><span class="sub" id="mod-con">+0</span></div>
+            <div class="stat-box"><label>INT</label><input id="det-int" oninput="actualizarPersonaje('int'); calcularModificadores()"><span class="sub" id="mod-int">+0</span></div>
+            <div class="stat-box"><label>SAB</label><input id="det-wis" oninput="actualizarPersonaje('wis'); calcularModificadores()"><span class="sub" id="mod-wis">+0</span></div>
+            <div class="stat-box"><label>CAR</label><input id="det-cha" oninput="actualizarPersonaje('cha'); calcularModificadores()"><span class="sub" id="mod-cha">+0</span></div>
           </div>
           <label style="margin-top:10px">Tiradas de Salvación</label>
           <div class="skills-grid" style="margin-bottom:10px">
@@ -565,10 +214,7 @@ button:active { transform:scale(0.97); }
 
       <div class="card section" id="sec-armas">
         <div class="section-header" onclick="toggleSection('sec-armas')">
-          <h3>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>
-            Armas
-          </h3>
+          <h3><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg> Armas</h3>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="section-body">
@@ -578,10 +224,37 @@ button:active { transform:scale(0.97); }
             <input type="hidden" id="edit-index-armas" value="-1">
             <div class="form-row">
               <div class="field-mini" style="flex:1.5"><label>Nombre</label><input id="arma-nombre" placeholder="Espada corta"></div>
-              <div class="field-mini narrow"><label>Daño</label><input id="arma-dano" placeholder="1d6+3"></div>
+              <div class="field-mini narrow"><label>Daño</label><input id="arma-dano" placeholder="1d6"></div>
               <div class="field-mini narrow"><label>Rango</label><input id="arma-rango" placeholder="Cuerpo"></div>
               <div class="field-mini narrow"><label>Tipo</label><input id="arma-tipo" placeholder="Cortante"></div>
-              <div class="field-mini narrow"><label>Bonif.</label><input id="arma-bonif" placeholder="+5"></div>
+              <div class="field-mini narrow"><label>Bonif.</label><input id="arma-bonif" placeholder="+0"></div>
+            </div>
+            <div class="form-row">
+              <div class="field-mini"><label>Característica</label>
+                <select id="arma-stat">
+                  <option value="str">Fuerza</option>
+                  <option value="dex">Destreza</option>
+                  <option value="finesse">Finesse (mejor)</option>
+                </select>
+              </div>
+              <div class="field-mini"><label>Maestría (5.5e)</label>
+                <select id="arma-maestria">
+                  <option value="">—</option>
+                  <option value="cleave">Hender</option>
+                  <option value="graze">Rozar</option>
+                  <option value="nick">Muesca</option>
+                  <option value="push">Empujar</option>
+                  <option value="sap">Socavar</option>
+                  <option value="slow">Ralentizar</option>
+                  <option value="topple">Derribar</option>
+                  <option value="vex">Vejar</option>
+                </select>
+              </div>
+              <div class="field-mini" style="flex:0 0 auto; display:flex; align-items:center; gap:4px; padding-bottom:6px;">
+                <input type="checkbox" id="arma-comp" style="width:16px;">
+                <label style="margin:0; font-size:.7rem;">Competencia</label>
+              </div>
+              <div class="field-mini desc-field"><label>Descripción</label><input id="arma-desc" placeholder="Opcional"></div>
             </div>
             <div class="item-form-actions">
               <button class="btn-ghost btn-sm" onclick="cancelarEdicion('armas')">Cancelar</button>
@@ -592,23 +265,23 @@ button:active { transform:scale(0.97); }
             <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             Añadir arma
           </button>
+          <button class="item-add-btn" onclick="golpeDesarmado()" style="margin-top:6px; border-color:var(--orange); color:var(--orange);">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+            Golpe Desarmado (Dañar / Agarrar / Empujar)
+          </button>
         </div>
       </div>
 
       <div class="card section" id="sec-inventario">
         <div class="section-header" onclick="toggleSection('sec-inventario')">
-          <h3>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l-4 6 4 2v12h12V10l4-2-4-6z"/><path d="M9 22V12h6v10"/></svg>
-            Inventario y Dinero
-            <span style="font-size:.7rem; color:var(--muted); font-weight:400;" id="total-peso">0 kg</span>
-          </h3>
+          <h3><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l-4 6 4 2v12h12V10l4-2-4-6z"/><path d="M9 22V12h6v10"/></svg> Inventario y Dinero <span style="font-size:.7rem; color:var(--muted); font-weight:400;" id="total-peso">0 kg</span></h3>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="section-body">
           <div class="row3" style="margin-bottom:10px">
-            <div><label>Platino</label><input id="det-platino" type="number" min="0" oninput="actualizarPersonaje()"></div>
-            <div><label>Oro</label><input id="det-oro" type="number" min="0" oninput="actualizarPersonaje()"></div>
-            <div><label>Plata</label><input id="det-plata" type="number" min="0" oninput="actualizarPersonaje()"></div>
+            <div><label>Platino</label><input id="det-platino" type="number" min="0" oninput="actualizarPersonaje('platino')"></div>
+            <div><label>Oro</label><input id="det-oro" type="number" min="0" oninput="actualizarPersonaje('oro')"></div>
+            <div><label>Plata</label><input id="det-plata" type="number" min="0" oninput="actualizarPersonaje('plata')"></div>
           </div>
           <ul id="lista-inventario" class="item-list"></ul>
           <div class="item-form" id="form-inventario">
@@ -633,19 +306,17 @@ button:active { transform:scale(0.97); }
 
       <div class="card section" id="sec-hechizos">
         <div class="section-header" onclick="toggleSection('sec-hechizos')">
-          <h3>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="3"/></svg>
-            Hechizos
-          </h3>
+          <h3><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="3"/></svg> Hechizos</h3>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="section-body">
           <div class="row4" style="margin-bottom:8px">
-            <div><label>Habilidad</label><input id="det-spell-abil" placeholder="Inteligencia" oninput="actualizarPersonaje()"></div>
-            <div><label>Bonif. Ataque</label><input id="det-spell-atk" placeholder="+5" oninput="actualizarPersonaje()"></div>
-            <div><label>CD Salvación</label><input id="det-spell-dc" placeholder="13" oninput="actualizarPersonaje()"></div>
-            <div><label>Espacios</label><input id="det-spell-slots" placeholder="2/2" oninput="actualizarPersonaje()"></div>
+            <div><label>Habilidad</label><input id="det-spell-abil" placeholder="Inteligencia" oninput="actualizarPersonaje('spell-abil')"></div>
+            <div><label>Bonif. Ataque</label><input id="det-spell-atk" placeholder="+5" oninput="actualizarPersonaje('spell-atk')"></div>
+            <div><label>CD Salvación</label><input id="det-spell-dc" placeholder="13" oninput="actualizarPersonaje('spell-dc')"></div>
+            <div><label>Espacios</label><input id="det-spell-slots" placeholder="2/2" oninput="actualizarPersonaje('spell-slots'); renderSpellSlots()"></div>
           </div>
+          <div class="spell-slots-panel" id="spell-slots-panel"></div>
           <ul id="lista-hechizos" class="item-list"></ul>
           <div class="item-form" id="form-hechizos">
             <h4 id="form-title-hechizos">Añadir hechizo</h4>
@@ -675,65 +346,81 @@ button:active { transform:scale(0.97); }
         </div>
       </div>
 
+      <div class="card section collapsed" id="sec-dotes">
+        <div class="section-header" onclick="toggleSection('sec-dotes')">
+          <h3><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg> Dotes (Feats)</h3>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="section-body">
+          <ul id="lista-dotes" class="item-list"></ul>
+          <div class="item-form" id="form-dotes">
+            <h4 id="form-title-dotes">Añadir dote</h4>
+            <input type="hidden" id="edit-index-dotes" value="-1">
+            <div class="form-row">
+              <div class="field-mini" style="flex:1.5"><label>Nombre</label><input id="dote-nombre" placeholder="Alerta"></div>
+              <div class="field-mini narrow"><label>Usos</label><input id="dote-usos" type="number" min="0" placeholder="0"></div>
+              <div class="field-mini desc-field"><label>Descripción</label><input id="dote-desc" placeholder="Efecto..."></div>
+            </div>
+            <div class="item-form-actions">
+              <button class="btn-ghost btn-sm" onclick="cancelarEdicion('dotes')">Cancelar</button>
+              <button class="btn-gold btn-sm" onclick="guardarItem('dotes')">Guardar</button>
+            </div>
+          </div>
+          <button class="item-add-btn" onclick="abrirFormulario('dotes')">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Añadir dote
+          </button>
+        </div>
+      </div>
+
       <div class="card section" id="sec-apariencia">
         <div class="section-header" onclick="toggleSection('sec-apariencia')">
-          <h3>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            Apariencia y Personalidad
-          </h3>
+          <h3><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Apariencia y Personalidad</h3>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="section-body">
           <div class="row4">
-            <div><label>Género</label><input id="det-genero" oninput="actualizarPersonaje()"></div>
-            <div><label>Edad</label><input id="det-edad" oninput="actualizarPersonaje()"></div>
-            <div><label>Altura</label><input id="det-altura" oninput="actualizarPersonaje()"></div>
-            <div><label>Peso</label><input id="det-peso" oninput="actualizarPersonaje()"></div>
+            <div><label>Género</label><input id="det-genero" oninput="actualizarPersonaje('genero')"></div>
+            <div><label>Edad</label><input id="det-edad" oninput="actualizarPersonaje('edad')"></div>
+            <div><label>Altura</label><input id="det-altura" oninput="actualizarPersonaje('altura')"></div>
+            <div><label>Peso</label><input id="det-peso" oninput="actualizarPersonaje('peso')"></div>
           </div>
           <div class="row4" style="margin-top:4px">
-            <div><label>Ojos</label><input id="det-ojos" oninput="actualizarPersonaje()"></div>
-            <div><label>Piel</label><input id="det-piel" oninput="actualizarPersonaje()"></div>
-            <div><label>Pelo</label><input id="det-pelo" oninput="actualizarPersonaje()"></div>
-            <div><label>Alineamiento</label><input id="det-alineamiento" oninput="actualizarPersonaje()"></div>
+            <div><label>Ojos</label><input id="det-ojos" oninput="actualizarPersonaje('ojos')"></div>
+            <div><label>Piel</label><input id="det-piel" oninput="actualizarPersonaje('piel')"></div>
+            <div><label>Pelo</label><input id="det-pelo" oninput="actualizarPersonaje('pelo')"></div>
+            <div><label>Retrato</label><input id="det-retrato" oninput="actualizarPersonaje('retrato')"></div>
           </div>
           <div class="row" style="margin-top:4px">
-            <div><label>Notas</label><input id="det-notas" oninput="actualizarPersonaje()"></div>
-            <div><label>Retrato</label><input id="det-retrato" oninput="actualizarPersonaje()"></div>
+            <div><label>Rasgos de Personalidad</label><textarea id="det-personalidad" oninput="actualizarPersonaje('personalidad')"></textarea></div>
+            <div><label>Ideal</label><textarea id="det-ideal" oninput="actualizarPersonaje('ideal')"></textarea></div>
           </div>
           <div class="row" style="margin-top:4px">
-            <div><label>Rasgos de Personalidad</label><textarea id="det-personalidad" oninput="actualizarPersonaje()"></textarea></div>
-            <div><label>Ideal</label><textarea id="det-ideal" oninput="actualizarPersonaje()"></textarea></div>
+            <div><label>Vínculo</label><textarea id="det-vinculo" oninput="actualizarPersonaje('vinculo')"></textarea></div>
+            <div><label>Defecto</label><textarea id="det-defecto" oninput="actualizarPersonaje('defecto')"></textarea></div>
           </div>
           <div class="row" style="margin-top:4px">
-            <div><label>Vínculo</label><textarea id="det-vinculo" oninput="actualizarPersonaje()"></textarea></div>
-            <div><label>Defecto</label><textarea id="det-defecto" oninput="actualizarPersonaje()"></textarea></div>
+            <div><label>Rasgos de Clase/Raciales</label><textarea id="det-rasgos" oninput="actualizarPersonaje('rasgos')"></textarea></div>
+            <div><label>Competencias e Idiomas</label><textarea id="det-competencias" oninput="actualizarPersonaje('competencias')"></textarea></div>
           </div>
+          <div style="margin-top:4px"><label>Historia</label><textarea id="det-historia" oninput="actualizarPersonaje('historia')"></textarea></div>
           <div class="row" style="margin-top:4px">
-            <div><label>Rasgos de Clase/Raciales</label><textarea id="det-rasgos" oninput="actualizarPersonaje()"></textarea></div>
-            <div><label>Competencias e Idiomas</label><textarea id="det-competencias" oninput="actualizarPersonaje()"></textarea></div>
-          </div>
-          <div class="row" style="margin-top:4px">
-            <div><label>Rasgo de Trasfondo</label><input id="det-rasgo-trasfondo" oninput="actualizarPersonaje()"></div>
-            <div><label>Baratija</label><input id="det-baratija" oninput="actualizarPersonaje()"></div>
-          </div>
-          <div style="margin-top:4px"><label>Historia</label><textarea id="det-historia" oninput="actualizarPersonaje()"></textarea></div>
-          <div class="row" style="margin-top:4px">
-            <div><label>Aliados</label><input id="det-aliados" oninput="actualizarPersonaje()"></div>
-            <div><label>Grupos / Facciones</label><input id="det-grupos" oninput="actualizarPersonaje()"></div>
+            <div><label>Aliados</label><input id="det-aliados" oninput="actualizarPersonaje('aliados')"></div>
+            <div><label>Grupos / Facciones</label><input id="det-grupos" oninput="actualizarPersonaje('grupos')"></div>
           </div>
           <div class="row4" style="margin-top:4px">
-            <div><label>Vuelo</label><input id="det-fly" oninput="actualizarPersonaje()"></div>
-            <div><label>Trepar</label><input id="det-climb" oninput="actualizarPersonaje()"></div>
-            <div><label>Nadar</label><input id="det-swim" oninput="actualizarPersonaje()"></div>
-            <div><label>Visión</label><input id="det-vision" oninput="actualizarPersonaje()"></div>
+            <div><label>Vuelo</label><input id="det-fly" oninput="actualizarPersonaje('fly')"></div>
+            <div><label>Trepar</label><input id="det-climb" oninput="actualizarPersonaje('climb')"></div>
+            <div><label>Nadar</label><input id="det-swim" oninput="actualizarPersonaje('swim')"></div>
+            <div><label>Visión</label><input id="det-vision" oninput="actualizarPersonaje('vision')"></div>
           </div>
           <div class="row4" style="margin-top:4px">
-            <div><label>Perc. Pasiva</label><input id="det-percepcion" oninput="actualizarPersonaje()"></div>
-            <div><label>Inspiración</label><input id="det-inspiracion" oninput="actualizarPersonaje()"></div>
-            <div><label>Agotamiento</label><input id="det-agotamiento" oninput="actualizarPersonaje()"></div>
-            <div><label>Otros sentidos</label><input id="det-sentidos" oninput="actualizarPersonaje()"></div>
+            <div><label>Perc. Pasiva</label><input id="det-percepcion" oninput="actualizarPersonaje('percepcion')"></div>
+            <div><label>Inspiración Heroica</label><input id="det-inspiracion" placeholder="Sí / No" oninput="actualizarPersonaje('inspiracion')"></div>
+            <div><label>Agotamiento</label><input id="det-agotamiento" oninput="actualizarPersonaje('agotamiento')"></div>
+            <div><label>Otros sentidos</label><input id="det-sentidos" oninput="actualizarPersonaje('sentidos')"></div>
           </div>
-          <div style="margin-top:4px"><label>Condiciones</label><input id="det-condiciones" oninput="actualizarPersonaje()"></div>
+          <div style="margin-top:4px"><label>Condiciones</label><input id="det-condiciones" oninput="actualizarPersonaje('condiciones')"></div>
 
           <div style="margin-top:14px">
             <h3 style="color:var(--gold); font-size:.85rem; font-family:'Georgia',serif; border-bottom:1px solid var(--border); padding-bottom:6px; margin:0 0 8px; display:flex; justify-content:space-between; align-items:center;">
@@ -747,23 +434,7 @@ button:active { transform:scale(0.97); }
               <div class="form-row">
                 <div class="field-mini" style="flex:1"><label>Icono</label>
                   <select id="marca-icono">
-                    <option value="militar">Militar</option>
-                    <option value="asesino">Asesino</option>
-                    <option value="cazador">Cazador</option>
-                    <option value="guardia">Guardia</option>
-                    <option value="nobleza">Nobleza</option>
-                    <option value="pirata">Pirata</option>
-                    <option value="caos">Caos</option>
-                    <option value="dragon">Dragón</option>
-                    <option value="vampiro">Vampiro</option>
-                    <option value="esclavo">Esclavo</option>
-                    <option value="gremio">Gremio</option>
-                    <option value="heroe">Héroe</option>
-                    <option value="culto">Culto</option>
-                    <option value="druida">Druida</option>
-                    <option value="comerciante">Comerciante</option>
-                    <option value="marino">Marino</option>
-                    <option value="magico">Mágico</option>
+                    <option value="militar">Militar</option><option value="asesino">Asesino</option><option value="cazador">Cazador</option><option value="guardia">Guardia</option><option value="nobleza">Nobleza</option><option value="pirata">Pirata</option><option value="caos">Caos</option><option value="dragon">Dragón</option><option value="vampiro">Vampiro</option><option value="esclavo">Esclavo</option><option value="gremio">Gremio</option><option value="heroe">Héroe</option><option value="culto">Culto</option><option value="druida">Druida</option><option value="comerciante">Comerciante</option><option value="marino">Marino</option><option value="magico">Mágico</option>
                   </select>
                 </div>
                 <div class="field-mini" style="flex:2"><label>Nombre</label><input id="marca-nombre"></div>
@@ -812,6 +483,7 @@ button:active { transform:scale(0.97); }
             <button class="btn-dice btn-mod-small" data-modo="ventaja" onclick="seleccionarModo('ventaja')" title="Ventaja">V</button>
             <button class="btn-dice btn-mod-small" data-modo="desventaja" onclick="seleccionarModo('desventaja')" title="Desventaja">D</button>
             <button class="btn-dice btn-mod-small" onclick="tirarPorcentaje()" title="Porcentaje">%</button>
+            <button class="btn-dice btn-mod-small" id="btn-inspiracion" onclick="toggleInspiracionHeroica()" title="Inspiración Heroica (5.5e): repite la próxima tirada">IH</button>
           </div>
         </div>
 
@@ -858,7 +530,7 @@ button:active { transform:scale(0.97); }
           <h3>Campaña Completa</h3>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
-        <div class="section-body" id="sec-backup-body" style="padding-top:8px">
+        <div class="section-body" style="padding-top:8px">
           <p style="color:var(--muted); font-size:.82rem; margin-bottom:10px;">Todos los personajes en un solo archivo.</p>
           <div class="actions" style="margin-top:0">
             <button class="btn-ghost" onclick="exportar()">
@@ -879,7 +551,7 @@ button:active { transform:scale(0.97); }
           <h3>Personaje Individual</h3>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
-        <div class="section-body" id="sec-pj-body" style="padding-top:8px">
+        <div class="section-body" style="padding-top:8px">
           <p style="color:var(--muted); font-size:.82rem; margin-bottom:10px;">Importa un solo personaje.</p>
           <label for="importPjFile" class="btn-ghost" style="cursor:pointer;" onclick="this.blur()">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -894,7 +566,7 @@ button:active { transform:scale(0.97); }
           <h3 style="color:var(--red)">Zona de Peligro</h3>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
-        <div class="section-body" id="sec-peligro-body" style="padding-top:8px">
+        <div class="section-body" style="padding-top:8px">
           <button class="btn-red" onclick="borrarTodo()">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
             Borrar todos los datos
@@ -905,635 +577,11 @@ button:active { transform:scale(0.97); }
   </div>
 </main>
 
-<script>
-const KEY_TEMA = 'dnd_tema';
-function aplicarTema(tema){
-  const sol = document.getElementById('icon-sun-sb'); const luna = document.getElementById('icon-moon-sb');
-  if(tema === 'light'){ document.body.classList.add('light'); sol.style.display='none'; luna.style.display='block'; }
-  else { document.body.classList.remove('light'); luna.style.display='none'; sol.style.display='block'; }
-}
-function toggleTema(){
-  const esClaro = document.body.classList.contains('light'); const nuevo = esClaro ? 'dark' : 'light';
-  aplicarTema(nuevo); localStorage.setItem(KEY_TEMA, nuevo);
-}
-
-const KEY_PERSONAJES = 'dnd_personajes';
-function getPersonajes(){ try { return JSON.parse(localStorage.getItem(KEY_PERSONAJES)) || []; } catch(e){ return []; } }
-function setPersonajes(arr){ localStorage.setItem(KEY_PERSONAJES, JSON.stringify(arr)); }
-function esc(str){ if(str === undefined || str === null) return ''; return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function flash(msg, elId){
-  const el = document.getElementById(elId || 'saved'); if(!el) return;
-  el.textContent = msg; setTimeout(()=> el.textContent = '', 1800);
-}
-function totalEnOro(p){ return (Number(p.platino)||0)*10 + (Number(p.oro)||0) + (Number(p.plata)||0)/10; }
-function formatOro(valor){ return valor.toLocaleString('es-ES', {minimumFractionDigits:0, maximumFractionDigits:2}) + ' mo'; }
-
-const SVG_ICONS = {
-  military: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>',
-  assassin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><circle cx="18" cy="18" r="3"/></svg>',
-  hunter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M20 4L4 20"/><circle cx="12" cy="12" r="3"/></svg>',
-  guard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
-  noble: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>',
-  pirate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8 17c1-2 3-3 4-3s3 1 4 3"/></svg>',
-  chaos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>',
-  dragon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-2 3-4 4-4 8 0 2 1 3 2 4l-2 6h8l-2-6c1-1 2-2 2-4 0-4-2-5-4-8z"/></svg>',
-  vampire: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8 2 6 5 6 8c0 3 2 5 3 7 1 2 1 4 0 6 2-1 3-3 3-3s1 2 3 3c-1-2-1-4 0-6 1-2 3-4 3-7 0-3-2-6-6-6z"/></svg>',
-  slave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M7 10v6a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3v-6"/></svg>',
-  guild: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l5-5 5 5-5 5z"/><path d="M12 7l5-5 5 5-5 5z"/><path d="M7 17l5-5 5 5-5 5z"/></svg>',
-  hero: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>',
-  cult: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M10 13c0 2 1 3 2 3s2-1 2-3"/><path d="M8 22l4-4 4 4"/></svg>',
-  druid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 10c-4 0-6 3-6 3s2 3 6 3c4 0 6-3 6-3s-2-3-6-3z"/></svg>',
-  merchant: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l-4 6 4 2v12h12V10l4-2-4-6z"/><path d="M9 22V12h6v10"/></svg>',
-  sailor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><path d="M12 8v14"/><path d="M5 12h14"/><path d="M8 18h8"/></svg>',
-  magic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="3"/></svg>',
-  coin: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg>',
-  hp: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
-  shield: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
-  swords: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>',
-  heal: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
-  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
-  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>'
-};
-
-function iconoMarca(clave){
-  const map = {
-    militar: SVG_ICONS.military, asesino: SVG_ICONS.assassin, cazador: SVG_ICONS.hunter,
-    guardia: SVG_ICONS.guard, nobleza: SVG_ICONS.noble, pirata: SVG_ICONS.pirate,
-    caos: SVG_ICONS.chaos, dragon: SVG_ICONS.dragon, vampiro: SVG_ICONS.vampire,
-    esclavo: SVG_ICONS.slave, gremio: SVG_ICONS.guild, heroe: SVG_ICONS.hero,
-    culto: SVG_ICONS.cult, druida: SVG_ICONS.druid, comerciante: SVG_ICONS.merchant,
-    marino: SVG_ICONS.sailor, magico: SVG_ICONS.magic
-  };
-  return map[clave] || SVG_ICONS.hero;
-}
-
-function calcularModificadores(){
-  const attrs = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
-  const mods = {};
-  attrs.forEach(attr => {
-    const val = parseInt(document.getElementById('det-' + attr).value) || 10;
-    const mod = Math.floor((val - 10) / 2);
-    mods[attr] = mod;
-    document.getElementById('mod-' + attr).textContent = (mod >= 0 ? '+' : '') + mod;
-  });
-  const prof = parseInt(document.getElementById('det-prof').value) || 0;
-  attrs.forEach(attr => {
-    const isProf = document.getElementById('prof-sav-' + attr).checked;
-    const total = mods[attr] + (isProf ? prof : 0);
-    document.getElementById('det-sav-' + attr).value = (total >= 0 ? '+' : '') + total;
-  });
-  const skills = { acro:'dex', anim:'wis', arc:'int', ath:'str', dec:'cha', his:'int', ins:'wis', inti:'cha', inv:'int', med:'wis', nat:'int', per:'wis', act:'cha', pers:'cha', rel:'int', sle:'dex', ste:'dex', sur:'wis' };
-  for (let skill in skills) {
-    const attr = skills[skill];
-    const isProf = document.getElementById('prof-skill-' + skill).checked;
-    const total = mods[attr] + (isProf ? prof : 0);
-    document.getElementById('det-skill-' + skill).value = (total >= 0 ? '+' : '') + total;
-  }
-}
-
-function cambiarTab(tab){
-  document.querySelectorAll('.sidebar-btn[data-tab]').forEach(t => t.classList.remove('active'));
-  document.querySelector(`.sidebar-btn[data-tab="${tab}"]`).classList.add('active');
-  ['personajes','estadisticas','dados','datos'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
-  document.getElementById('tab-' + tab).classList.remove('hidden');
-  if(tab === 'personajes') renderListaPersonajes();
-  if(tab === 'estadisticas') renderEstadisticas();
-}
-
-function toggleSection(id){
-  const el = document.getElementById(id);
-  el.classList.toggle('collapsed');
-}
-
-let personajeActualId = null;
-
-function getHPData(p){
-  const max = Number(p.hpMax) || 0;
-  let actual = p.hpActual;
-  if(actual === undefined || actual === null || actual === ''){
-    const partes = String(p.hp || '').split('/');
-    return { actual: parseInt(partes[0]) || 0, max: parseInt(partes[1]) || 0 };
-  }
-  return { actual: Number(actual) || 0, max };
-}
-
-function renderListaPersonajes(){
-  const cont = document.getElementById('lista-personajes'); const ps = getPersonajes();
-  if(ps.length === 0){ cont.innerHTML = '<div class="empty" style="grid-column:1/-1">No hay personajes aún. Crea uno nuevo o carga el ejemplo.</div>'; return; }
-  cont.innerHTML = ps.map(p => {
-    const claseNivel = [p.clase, p.nivel ? 'Nv. ' + p.nivel : ''].filter(Boolean).join(' · ');
-    const hp = getHPData(p);
-    return `<div class="char-card" onclick="abrirPersonaje(${p.id})">
-      <button class="del btn-red btn-sm" onclick="event.stopPropagation(); eliminarPersonaje(${p.id})">✕</button>
-      <h3>${esc(p.nombre) || 'Sin nombre'}</h3>
-      <div class="cls">${esc(claseNivel) || 'Sin clase'}${p.raza ? ' · ' + esc(p.raza) : ''}</div>
-      <div>
-        <span class="coin">${SVG_ICONS.coin}${p.platino||0} mpl</span>
-        <span class="coin">${SVG_ICONS.coin}${p.oro||0} mo</span>
-        <span class="coin">${SVG_ICONS.coin}${p.plata||0} mp</span>
-      </div>
-      <div class="hp">${SVG_ICONS.hp} HP ${hp.actual} / ${hp.max} · ${SVG_ICONS.shield} CA ${esc(p.ca) || '—'}</div>
-    </div>`;
-  }).join('');
-}
-
-function nuevoPersonaje(){
-  const p = {
-    id: Date.now(), nombre:'', clase:'', nivel:'', raza:'', hpActual:0, hpMax:0, ca:'', notas:'',
-    alineamiento:'', iniciativa:'', prof:'', genero:'', edad:'', altura:'', peso:'', ojos:'', piel:'', pelo:'', retrato:'',
-    str:'', dex:'', con:'', int:'', wis:'', cha:'',
-    profSav:{ str:false, dex:false, con:false, int:false, wis:false, cha:false },
-    profSkills:{ acro:false, anim:false, arc:false, ath:false, dec:false, his:false, ins:false, inti:false, inv:false, med:false, nat:false, per:false, act:false, pers:false, rel:false, sle:false, ste:false, sur:false },
-    speed:'', fly:'', climb:'', swim:'', vision:'', condiciones:'', percepcion:'', inspiracion:'', agotamiento:'', sentidos:'',
-    rasgos:'', competencias:'', personalidad:'', ideal:'', vinculo:'', defecto:'', rasgoTrasfondo:'', baratija:'', historia:'',
-    aliados:'', grupos:'', spellAbil:'', spellAtk:'', spellDc:'', spellSlots:'',
-    danoHecho:0, danoRecibido:0, log:[], platino:0, oro:0, plata:0,
-    inventario:[], armas:[], hechizos:[], marcas:[]
-  };
-  const ps = getPersonajes(); ps.unshift(p); setPersonajes(ps); abrirPersonaje(p.id);
-}
-
-function cargarEjemplo(){
-  const p = {
-    id: Date.now(), nombre:'Kaelen Tormenta', clase:'Pícaro Arcano', nivel:3, raza:'Semielfo',
-    hpActual:24, hpMax:24, ca:'15', iniciativa:'+3', prof:'+2', genero:'Masculino', edad:'25', altura:'1.80m', peso:'75kg', ojos:'Verdes', piel:'Clara', pelo:'Negro', retrato:'',
-    notas:'Criminal buscando redención.', alineamiento:'Neutral',
-    str:10, dex:16, con:12, int:14, wis:10, cha:14,
-    profSav:{ str:false, dex:true, con:false, int:false, wis:false, cha:false },
-    profSkills:{ acro:true, anim:false, arc:true, ath:false, dec:true, his:true, ins:true, inti:false, inv:true, med:false, nat:false, per:true, act:false, pers:true, rel:false, sle:true, ste:true, sur:false },
-    speed:'30 ft.', fly:'', climb:'15 ft.', swim:'15 ft.', vision:'Visión en la oscuridad 60 ft.', condiciones:'', percepcion:'12', inspiracion:'No', agotamiento:'0', sentidos:'',
-    rasgos:'Ataque Furtivo (2d6), Acción Astuta, Mano de Mago Legendaria, Visión en la Oscuridad, Ascendencia Feérica.',
-    competencias:'Armaduras ligeras, Armas simples, Ballesta de mano, Espada larga, Estoque, Espada corta. Herramientas de ladrón. Idiomas: Común, Élfico, Jerga de Ladrones.',
-    personalidad:'Soy frío y calculador.', ideal:'Libertad.', vinculo:'Mi gremio es mi familia.', defecto:'No puedo resistirme a una buena joya.', rasgoTrasfondo:'Criminal: Contacto criminal', baratija:'Una moneda antigua de un reino olvidado', historia:'Crecí en las calles de la ciudad...',
-    aliados:'Lady Seraphine, El Gremio de Ladrones.', grupos:'Los Arcanos, La Guardia.',
-    spellAbil:'Inteligencia', spellAtk:'+4', spellDc:'12', spellSlots:'2/2',
-    danoHecho:18, danoRecibido:5,
-    log:[
-      { tipo:'hecho', cantidad:12, nota:'Ataque furtivo con espada corta', fecha:'10:30' },
-      { tipo:'recibido', cantidad:5, nota:'Golpe de goblin', fecha:'10:35' },
-      { tipo:'hecho', cantidad:6, nota:'Tajo de Viento', fecha:'10:40' }
-    ],
-    platino:0, oro:15, plata:30,
-    inventario:[ { nombre:'Cuerda (15 m)', cant:1, peso:5 }, { nombre:'Raciones (5 días)', cant:5, peso:0.5 }, { nombre:'Herramientas de ladrón', cant:1, peso:0.5 } ],
-    armas:[ { nombre:'Espada corta', dano:'1d6+3', rango:'Cuerpo', tipoDano:'Cortante', bonif:'+5' }, { nombre:'Ballesta de mano', dano:'1d6+3', rango:'30/120', tipoDano:'Perforante', bonif:'+5' } ],
-    hechizos:[
-      { nombre:'Mano de Mago', nivel:0, escuela:'Conjuración', tiempo:'1 acción', alcance:'30 pies', duracion:'1 minuto', componentes:'V, S', fuente:'PHB', desc:'Mano espectral.' },
-      { nombre:'Golpe Verdadero', nivel:0, escuela:'Adivinación', tiempo:'1 acción', alcance:'30 pies', duracion:'Concentración, 1 asalto', componentes:'S', fuente:'PHB', desc:'Ventaja en el siguiente ataque.' },
-      { nombre:'Tajo de Viento', nivel:0, escuela:'Conjuración', tiempo:'1 acción', alcance:'15 pies', duracion:'Instantáneo', componentes:'V, S', fuente:'Grimoire', desc:'1d8 cortante.' },
-      { nombre:'Armadura de Mago', nivel:1, escuela:'Abjuración', tiempo:'1 acción', alcance:'Toque', duracion:'8 horas', componentes:'V, S, M', fuente:'PHB', desc:'CA base 13 + Des.' },
-      { nombre:'Velo de Sombra', nivel:1, escuela:'Ilusión', tiempo:'1 acción', alcance:'Personal', duracion:'Concentración, 1 hora', componentes:'V, S', fuente:'Mirt', desc:'Ventaja en Sigilo.' }
-    ],
-    marcas:[ { icono:'gremio', nombre:'Tatuaje del Gremio', desc:'Símbolo del Gremio en el antebrazo.' } ]
-  };
-  const ps = getPersonajes(); ps.unshift(p); setPersonajes(ps); abrirPersonaje(p.id); flash('Personaje de ejemplo cargado');
-}
-
-function abrirPersonaje(id){
-  personajeActualId = id; const p = getPersonajes().find(x => x.id === id); if(!p) return;
-  document.getElementById('vista-lista').classList.add('hidden'); document.getElementById('vista-detalle').classList.remove('hidden');
-  const campos = ['nombre-input','clase','nivel','raza','ca','iniciativa','prof','genero','edad','altura','peso','ojos','piel','pelo','alineamiento','notas','retrato',
-                  'str','dex','con','int','wis','cha','speed','fly','climb','swim','vision','percepcion','inspiracion','agotamiento','condiciones','sentidos',
-                  'rasgos','competencias','personalidad','ideal','vinculo','defecto','rasgo-trasfondo','baratija','historia','aliados','grupos',
-                  'spell-abil','spell-atk','spell-dc','spell-slots','platino','oro','plata'];
-  campos.forEach(campo => {
-    const el = document.getElementById('det-' + campo);
-    if(el) {
-      let key = campo.replace('-input', '').replace(/-/g, '');
-      if(campo === 'rasgo-trasfondo') key = 'rasgoTrasfondo';
-      if(campo === 'spell-abil') key = 'spellAbil';
-      if(campo === 'spell-atk') key = 'spellAtk';
-      if(campo === 'spell-dc') key = 'spellDc';
-      if(campo === 'spell-slots') key = 'spellSlots';
-      el.value = p[key] !== undefined ? p[key] : '';
-    }
-  });
-  document.getElementById('det-nombre').textContent = p.nombre || '';
-  const hp = getHPData(p);
-  document.getElementById('det-hp-actual').value = hp.actual;
-  document.getElementById('det-hp-max').value = hp.max;
-  actualizarBarraHP();
-  document.getElementById('det-dano-hecho').textContent = p.danoHecho || 0;
-  document.getElementById('det-dano-recibido').textContent = p.danoRecibido || 0;
-  if(p.profSav){ for(let key in p.profSav){ const el = document.getElementById('prof-sav-' + key); if(el) el.checked = p.profSav[key]; } }
-  if(p.profSkills){ for(let key in p.profSkills){ const el = document.getElementById('prof-skill-' + key); if(el) el.checked = p.profSkills[key]; } }
-  calcularModificadores();
-  renderItems('inventario'); renderItems('armas'); renderItems('hechizos'); renderItems('marcas'); renderLog();
-}
-
-function actualizarBarraHP(){
-  const actual = parseInt(document.getElementById('det-hp-actual').value) || 0;
-  const max = parseInt(document.getElementById('det-hp-max').value) || 0;
-  const bar = document.getElementById('hp-bar-fill');
-  if(!bar) return;
-  let pct = 0;
-  if(max > 0) pct = Math.max(0, Math.min(100, (actual / max) * 100));
-  bar.style.width = pct + '%';
-  bar.classList.remove('high', 'medium', 'low', 'dead');
-  if(actual <= 0) bar.classList.add('dead');
-  else if(pct > 60) bar.classList.add('high');
-  else if(pct > 30) bar.classList.add('medium');
-  else bar.classList.add('low');
-}
-
-function ajustarHP(cant){
-  const el = document.getElementById('det-hp-actual');
-  const max = parseInt(document.getElementById('det-hp-max').value) || 0;
-  let nuevo = (parseInt(el.value) || 0) + cant;
-  if(nuevo < 0) nuevo = 0;
-  if(max > 0 && nuevo > max) nuevo = max;
-  el.value = nuevo;
-  actualizarPersonaje(); actualizarBarraHP();
-}
-
-function restaurarHP(){
-  const max = parseInt(document.getElementById('det-hp-max').value) || 0;
-  document.getElementById('det-hp-actual').value = max;
-  actualizarPersonaje(); actualizarBarraHP();
-  flash('Vida restaurada');
-}
-
-function volverLista(){ personajeActualId = null; document.getElementById('vista-detalle').classList.add('hidden'); document.getElementById('vista-lista').classList.remove('hidden'); renderListaPersonajes(); }
-function borrarPersonajeActual(){ if(personajeActualId == null) return; if(!confirm('¿Eliminar este personaje?')) return; setPersonajes(getPersonajes().filter(p => p.id !== personajeActualId)); volverLista(); }
-function eliminarPersonaje(id){ if(!confirm('¿Eliminar este personaje?')) return; setPersonajes(getPersonajes().filter(p => p.id !== id)); renderListaPersonajes(); }
-
-function actualizarPersonaje(){
-  if(personajeActualId == null) return; const ps = getPersonajes(); const idx = ps.findIndex(p => p.id === personajeActualId); if(idx === -1) return;
-  const p = ps[idx];
-  const campos = ['nombre-input','clase','nivel','raza','ca','iniciativa','prof','genero','edad','altura','peso','ojos','piel','pelo','alineamiento','notas','retrato',
-                  'str','dex','con','int','wis','cha','speed','fly','climb','swim','vision','percepcion','inspiracion','agotamiento','condiciones','sentidos',
-                  'rasgos','competencias','personalidad','ideal','vinculo','defecto','rasgo-trasfondo','baratija','historia','aliados','grupos',
-                  'spell-abil','spell-atk','spell-dc','spell-slots','platino','oro','plata'];
-  campos.forEach(campo => {
-    const el = document.getElementById('det-' + campo);
-    if(el) {
-      let key = campo.replace('-input', '').replace(/-/g, '');
-      if(campo === 'rasgo-trasfondo') key = 'rasgoTrasfondo';
-      if(campo === 'spell-abil') key = 'spellAbil';
-      if(campo === 'spell-atk') key = 'spellAtk';
-      if(campo === 'spell-dc') key = 'spellDc';
-      if(campo === 'spell-slots') key = 'spellSlots';
-      if(campo === 'nivel') p[key] = parseInt(el.value) || '';
-      else if(campo === 'platino' || campo === 'oro' || campo === 'plata') p[key] = parseInt(el.value) || 0;
-      else p[key] = el.value;
-    }
-  });
-  p.hpActual = parseInt(document.getElementById('det-hp-actual').value) || 0;
-  p.hpMax = parseInt(document.getElementById('det-hp-max').value) || 0;
-  if(!p.profSav) p.profSav = {};
-  ['str','dex','con','int','wis','cha'].forEach(attr => { p.profSav[attr] = document.getElementById('prof-sav-' + attr).checked; });
-  if(!p.profSkills) p.profSkills = {};
-  ['acro','anim','arc','ath','dec','his','ins','inti','inv','med','nat','per','act','pers','rel','sle','ste','sur'].forEach(skill => { p.profSkills[skill] = document.getElementById('prof-skill-' + skill).checked; });
-  ps[idx] = p; setPersonajes(ps); document.getElementById('det-nombre').textContent = p.nombre || ''; flash('Guardado');
-}
-
-function agregarLog(){
-  if(personajeActualId == null) return; const ps = getPersonajes(); const idx = ps.findIndex(p => p.id === personajeActualId); if(idx === -1) return;
-  const tipo = document.getElementById('log-tipo').value; const cantidad = parseInt(document.getElementById('log-cantidad').value); const nota = document.getElementById('log-nota').value.trim();
-  if(!cantidad || cantidad <= 0) return;
-  const p = ps[idx]; if(!p.log) p.log = [];
-  p.log.unshift({ tipo, cantidad, nota, fecha: new Date().toLocaleTimeString('es-ES', {hour: '2-digit', minute:'2-digit'}) });
-  if(tipo === 'hecho') p.danoHecho = (p.danoHecho || 0) + cantidad;
-  if(tipo === 'recibido'){ p.danoRecibido = (p.danoRecibido || 0) + cantidad; p.hpActual = Math.max(0, (p.hpActual || 0) - cantidad); }
-  if(tipo === 'curado'){ p.hpActual = Math.min(p.hpMax || 0, (p.hpActual || 0) + cantidad); }
-  ps[idx] = p; setPersonajes(ps);
-  document.getElementById('log-cantidad').value = ''; document.getElementById('log-nota').value = '';
-  document.getElementById('det-dano-hecho').textContent = p.danoHecho || 0;
-  document.getElementById('det-dano-recibido').textContent = p.danoRecibido || 0;
-  document.getElementById('det-hp-actual').value = p.hpActual || 0;
-  actualizarBarraHP();
-  renderLog(); flash('Registrado');
-}
-
-function eliminarEntradaLog(index){
-  if(personajeActualId == null) return; const ps = getPersonajes(); const idx = ps.findIndex(p => p.id === personajeActualId); if(idx === -1) return;
-  const p = ps[idx]; const entrada = p.log[index];
-  if(entrada){
-    if(entrada.tipo === 'hecho') p.danoHecho = Math.max(0, (p.danoHecho || 0) - entrada.cantidad);
-    if(entrada.tipo === 'recibido') p.danoRecibido = Math.max(0, (p.danoRecibido || 0) - entrada.cantidad);
-  }
-  p.log.splice(index, 1); ps[idx] = p; setPersonajes(ps);
-  document.getElementById('det-dano-hecho').textContent = p.danoHecho || 0;
-  document.getElementById('det-dano-recibido').textContent = p.danoRecibido || 0;
-  renderLog(); flash('Eliminado');
-}
-
-function renderLog(){
-  const cont = document.getElementById('lista-log'); const p = getPersonajes().find(x => x.id === personajeActualId);
-  if(!p || !p.log || p.log.length === 0){ cont.innerHTML = '<li style="justify-content:center;color:var(--muted);font-style:italic;padding:8px">Sin registros</li>'; return; }
-  cont.innerHTML = p.log.map((l, i) => {
-    let icon = '', cls = '', label = '';
-    if(l.tipo === 'hecho') { icon = SVG_ICONS.swords; cls = 'log-dmg'; label = ''; }
-    if(l.tipo === 'recibido') { icon = SVG_ICONS.shield; cls = 'log-dmg'; label = ''; }
-    if(l.tipo === 'curado') { icon = SVG_ICONS.heal; cls = 'log-heal'; label = ''; }
-    return `<li><span><small style="color:var(--muted)">${l.fecha}</small> <span style="display:inline-flex; align-items:center; gap:3px;">${icon}</span> ${l.nota ? esc(l.nota) : ''}</span><div style="display:flex; align-items:center; gap:6px;"><span class="${cls}">${l.tipo === 'curado' ? '+' : '-'}${l.cantidad}</span><button class="btn-del-log" onclick="eliminarEntradaLog(${i})">✕</button></div></li>`;
-  }).join('');
-}
-
-function getItemLista(tipo){ const p = getPersonajes().find(x => x.id === personajeActualId); if(!p) return []; return p[tipo] || []; }
-function setItemLista(tipo, arr){ const ps = getPersonajes(); const idx = ps.findIndex(p => p.id === personajeActualId); if(idx === -1) return; ps[idx][tipo] = arr; setPersonajes(ps); }
-function calcularPesoTotal(){ const items = getItemLista('inventario'); return items.reduce((sum, it) => { const cant = Number(it.cant) || 1; const peso = Number(it.peso) || 0; return sum + cant * peso; }, 0); }
-
-function renderItems(tipo){
-  const cont = document.getElementById('lista-' + tipo); const items = getItemLista(tipo);
-  if(!items || items.length === 0){ cont.innerHTML = '<li style="justify-content:center;color:var(--muted);font-style:italic;padding:8px">Vacío</li>'; }
-  else {
-    cont.innerHTML = items.map((it, i) => {
-      let meta = '';
-      let nombreDisplay = esc(it.nombre);
-      if(tipo === 'inventario'){
-        meta = `<span class="item-meta"><span>×${it.cant||1}</span><span>${it.peso||0} kg</span></span>`;
-      }
-      if(tipo === 'armas'){
-        meta = `<span class="item-meta">${it.dano?`<span>${esc(it.dano)}</span>`:''}${it.rango?`<span>${esc(it.rango)}</span>`:''}${it.bonif?`<span>${esc(it.bonif)}</span>`:''}</span>`;
-      }
-      if(tipo === 'hechizos'){
-        const nv = it.nivel == 0 ? 'Truco' : `Nv ${it.nivel||'?'}`;
-        meta = `<span class="item-meta"><span>${nv}</span>${it.escuela?`<span>${esc(it.escuela)}</span>`:''}${it.tiempo?`<span>${esc(it.tiempo)}</span>`:''}</span>`;
-      }
-      if(tipo === 'marcas'){
-        nombreDisplay = `<span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:16px; height:16px; color:var(--gold);">${iconoMarca(it.icono)}</span> ${esc(it.nombre)}</span>`;
-      }
-      return `<li><div class="item-body"><span class="item-name">${nombreDisplay}</span>${meta}</div><div class="item-actions">
-        <button class="btn-blue btn-icon" onclick="editarItem('${tipo}', ${i})" title="Editar">${SVG_ICONS.edit}</button>
-        <button class="btn-red btn-icon" onclick="eliminarItem('${tipo}', ${i})" title="Eliminar">${SVG_ICONS.trash}</button>
-      </div></li>`;
-    }).join('');
-  }
-  if(tipo === 'inventario'){ const totalKg = calcularPesoTotal(); const el = document.getElementById('total-peso'); if(el) el.textContent = totalKg.toLocaleString('es-ES', {maximumFractionDigits:2}) + ' kg'; }
-}
-
-function abrirFormulario(tipo, index){
-  const form = document.getElementById('form-' + tipo);
-  const title = document.getElementById('form-title-' + tipo);
-  const editIdx = document.getElementById('edit-index-' + tipo);
-  form.classList.add('active');
-  if(index !== undefined && index >= 0){
-    title.textContent = 'Editar';
-    editIdx.value = index;
-    const item = getItemLista(tipo)[index];
-    if(!item) return;
-    if(tipo === 'inventario'){ document.getElementById('inv-nombre').value = item.nombre || ''; document.getElementById('inv-cant').value = item.cant || 1; document.getElementById('inv-peso').value = item.peso || ''; }
-    else if(tipo === 'armas'){ document.getElementById('arma-nombre').value = item.nombre || ''; document.getElementById('arma-dano').value = item.dano || ''; document.getElementById('arma-rango').value = item.rango || ''; document.getElementById('arma-tipo').value = item.tipoDano || ''; document.getElementById('arma-bonif').value = item.bonif || ''; }
-    else if(tipo === 'hechizos'){ document.getElementById('hechizo-nombre').value = item.nombre || ''; document.getElementById('hechizo-nivel').value = item.nivel || ''; document.getElementById('hechizo-escuela').value = item.escuela || ''; document.getElementById('hechizo-tiempo').value = item.tiempo || ''; document.getElementById('hechizo-alcance').value = item.alcance || ''; document.getElementById('hechizo-duracion').value = item.duracion || ''; document.getElementById('hechizo-componentes').value = item.componentes || ''; document.getElementById('hechizo-fuente').value = item.fuente || ''; document.getElementById('hechizo-desc').value = item.desc || ''; }
-    else if(tipo === 'marcas'){ document.getElementById('marca-icono').value = item.icono || 'gremio'; document.getElementById('marca-nombre').value = item.nombre || ''; document.getElementById('marca-desc').value = item.desc || ''; }
-  } else {
-    title.textContent = 'Añadir';
-    editIdx.value = -1;
-    if(tipo === 'inventario'){ document.getElementById('inv-nombre').value = ''; document.getElementById('inv-cant').value = 1; document.getElementById('inv-peso').value = ''; }
-    else if(tipo === 'armas'){ ['arma-nombre','arma-dano','arma-rango','arma-tipo','arma-bonif'].forEach(id => document.getElementById(id).value = ''); }
-    else if(tipo === 'hechizos'){ ['hechizo-nombre','hechizo-nivel','hechizo-escuela','hechizo-tiempo','hechizo-alcance','hechizo-duracion','hechizo-componentes','hechizo-fuente','hechizo-desc'].forEach(id => document.getElementById(id).value = ''); }
-    else if(tipo === 'marcas'){ document.getElementById('marca-icono').value = 'gremio'; document.getElementById('marca-nombre').value = ''; document.getElementById('marca-desc').value = ''; }
-  }
-  setTimeout(() => {
-    if(tipo === 'inventario') document.getElementById('inv-nombre').focus();
-    else if(tipo === 'armas') document.getElementById('arma-nombre').focus();
-    else if(tipo === 'hechizos') document.getElementById('hechizo-nombre').focus();
-    else if(tipo === 'marcas') document.getElementById('marca-nombre').focus();
-  }, 50);
-}
-
-function cancelarEdicion(tipo){
-  document.getElementById('form-' + tipo).classList.remove('active');
-  document.getElementById('edit-index-' + tipo).value = -1;
-}
-
-function editarItem(tipo, index){ abrirFormulario(tipo, index); }
-
-function guardarItem(tipo){
-  const editIdx = parseInt(document.getElementById('edit-index-' + tipo).value);
-  let nombre; const extra = {};
-  if(tipo === 'inventario'){ nombre = document.getElementById('inv-nombre').value.trim(); if(!nombre) return; extra.cant = parseInt(document.getElementById('inv-cant').value) || 1; extra.peso = parseFloat(document.getElementById('inv-peso').value) || 0; }
-  else if(tipo === 'armas'){ nombre = document.getElementById('arma-nombre').value.trim(); if(!nombre) return; extra.dano = document.getElementById('arma-dano').value.trim(); extra.rango = document.getElementById('arma-rango').value.trim(); extra.tipoDano = document.getElementById('arma-tipo').value.trim(); extra.bonif = document.getElementById('arma-bonif').value.trim(); }
-  else if(tipo === 'hechizos'){ nombre = document.getElementById('hechizo-nombre').value.trim(); if(!nombre) return; extra.nivel = document.getElementById('hechizo-nivel').value.trim(); extra.escuela = document.getElementById('hechizo-escuela').value.trim(); extra.tiempo = document.getElementById('hechizo-tiempo').value.trim(); extra.alcance = document.getElementById('hechizo-alcance').value.trim(); extra.duracion = document.getElementById('hechizo-duracion').value.trim(); extra.componentes = document.getElementById('hechizo-componentes').value.trim(); extra.fuente = document.getElementById('hechizo-fuente').value.trim(); extra.desc = document.getElementById('hechizo-desc').value.trim(); }
-  else if(tipo === 'marcas'){ const select = document.getElementById('marca-icono'); extra.icono = select.value; nombre = document.getElementById('marca-nombre').value.trim(); if(!nombre) return; extra.desc = document.getElementById('marca-desc').value.trim(); }
-  const arr = getItemLista(tipo).slice();
-  if(editIdx >= 0 && editIdx < arr.length){ arr[editIdx] = { nombre, ...extra }; flash('Actualizado'); }
-  else { arr.push({ nombre, ...extra }); flash('Añadido'); }
-  setItemLista(tipo, arr); renderItems(tipo);
-  cancelarEdicion(tipo);
-}
-
-function eliminarItem(tipo, index){ if(!confirm('¿Eliminar este elemento?')) return; const arr = getItemLista(tipo).slice(); arr.splice(index, 1); setItemLista(tipo, arr); renderItems(tipo); }
-
-function renderEstadisticas(){
-  const cont = document.getElementById('tabla-stats'); const resumen = document.getElementById('resumen-global'); const ps = getPersonajes();
-  if(ps.length === 0){ cont.innerHTML = '<div class="empty">No hay personajes para comparar.</div>'; resumen.innerHTML = ''; return; }
-  const filas = ps.map(p => ({ id: p.id, nombre: p.nombre || 'Sin nombre', clase: p.clase || '', nivel: p.nivel || '', dinero: totalEnOro(p), danoHecho: Number(p.danoHecho) || 0, danoRecibido: Number(p.danoRecibido) || 0, armas: (p.armas || []).length, hechizos: (p.hechizos || []).length }));
-  const totalDinero = filas.reduce((s,f)=>s+f.dinero,0);
-  const totalHecho = filas.reduce((s,f)=>s+f.danoHecho,0);
-  const totalRecibido = filas.reduce((s,f)=>s+f.danoRecibido,0);
-  resumen.innerHTML = `
-    <div class="summary-card"><div class="sc-value">${ps.length}</div><div class="sc-label">Personajes</div></div>
-    <div class="summary-card"><div class="sc-value">${formatOro(totalDinero)}</div><div class="sc-label">Tesoro</div></div>
-    <div class="summary-card"><div class="sc-value">${totalHecho}</div><div class="sc-label">Daño hecho</div></div>
-    <div class="summary-card"><div class="sc-value">${totalRecibido}</div><div class="sc-label">Daño recibido</div></div>
-  `;
-  function rankear(arr, key){ const ordenados = [...arr].sort((a,b) => b[key]-a[key]); const mapa = {}; ordenados.forEach((f, i) => { mapa[f.id] = i + 1; }); return mapa; }
-  const rankDinero = rankear(filas, 'dinero'); const rankHecho = rankear(filas, 'danoHecho'); const rankRecibido = rankear(filas, 'danoRecibido');
-  const mediaDinero = totalDinero/filas.length; const mediaHecho = totalHecho/filas.length; const mediaRecibido = totalRecibido/filas.length;
-  function rankBadge(n){ if(n === 1) return '<span class="rank gold">1</span>'; if(n === 2) return '<span class="rank silver">2</span>'; if(n === 3) return '<span class="rank bronze">3</span>'; return `<span class="rank">${n}</span>`; }
-  const filasOrdenadas = [...filas].sort((a,b) => b.dinero - a.dinero);
-  const filasHTML = filasOrdenadas.map(f => {
-    return `<tr><td>${esc(f.nombre)}</td><td class="num">${rankBadge(rankDinero[f.id])}<span class="total-dinero">${formatOro(f.dinero)}</span></td><td class="num">${rankBadge(rankHecho[f.id])} ${f.danoHecho}</td><td class="num">${rankBadge(rankRecibido[f.id])} ${f.danoRecibido}</td><td class="num">${f.armas}</td><td class="num">${f.hechizos}</td></tr>`;
-  }).join('');
-  cont.innerHTML = `<div class="stats-scroll"><table class="stats-table"><thead><tr><th>Personaje</th><th style="text-align:right">Dinero</th><th style="text-align:right">Hecho</th><th style="text-align:right">Recibido</th><th style="text-align:right">Armas</th><th style="text-align:right">Hechizos</th></tr></thead><tbody>${filasHTML}</tbody><tfoot><tr style="border-top:2px solid var(--gold)"><td style="font-weight:700;color:var(--gold)">Media</td><td class="num" style="font-weight:700">${formatOro(mediaDinero)}</td><td class="num" style="font-weight:700">${mediaHecho.toFixed(1)}</td><td class="num" style="font-weight:700">${mediaRecibido.toFixed(1)}</td><td class="num">—</td><td class="num">—</td></tr></tfoot></table></div>`;
-}
-
-function exportar(){ const data = { personajes: getPersonajes(), exportado: new Date().toISOString() }; const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'campana_dnd_' + new Date().toISOString().slice(0,10) + '.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); }
-
-function importar(ev){
-  const file = ev.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    try {
-      const data = JSON.parse(e.target.result);
-      if (!data || !Array.isArray(data.personajes)) throw new Error('Archivo no válido.');
-      if (data.personajes.length === 0) throw new Error('Archivo vacío.');
-      if (!confirm('¿Reemplazar todos los personajes actuales?')) { ev.target.value = ''; return; }
-      setPersonajes(data.personajes);
-      renderListaPersonajes();
-      alert('Campaña importada: ' + data.personajes.length + ' personaje/s.');
-    } catch(err){ alert('Error: ' + err.message); }
-    ev.target.value = '';
-  };
-  reader.readAsText(file);
-}
-
-function borrarTodo(){ if(!confirm('¿Borrar TODOS los personajes?')) return; localStorage.removeItem(KEY_PERSONAJES); volverLista(); renderEstadisticas(); }
-
-function exportarPersonajeIndividual() {
-  if (personajeActualId == null) return;
-  const p = getPersonajes().find(x => x.id === personajeActualId);
-  if (!p) return;
-  const blob = new Blob([JSON.stringify(p, null, 2)], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'pj_' + (p.nombre ? p.nombre.replace(/\s+/g, '_') : 'sin_nombre') + '.json';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-  flash('PJ exportado');
-}
-
-function importarPersonajeIndividual(ev) {
-  const file = ev.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    try {
-      const p = JSON.parse(e.target.result);
-      if (!p || p.id === undefined || p.nombre === undefined || p.personajes !== undefined) throw new Error('Archivo no válido.');
-      const nuevoP = { ...p, id: Date.now() };
-      const ps = getPersonajes(); ps.unshift(nuevoP); setPersonajes(ps);
-      alert('Personaje importado.');
-      volverLista();
-    } catch(err) { alert('Error: ' + err.message); }
-  };
-  reader.readAsText(file);
-  ev.target.value = '';
-}
-
-function reproducirSonidoDado() {
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    const ctx = new AC();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(180, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(50, ctx.currentTime + 0.12);
-    gain.gain.setValueAtTime(0.25, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.12);
-    osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.12);
-  } catch(e) {}
-}
-
-let dadoActual = 20;
-let modoActual = 'normal';
-let cantidadDados = 1;
-
-document.querySelectorAll('.dice-chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    document.querySelectorAll('.dice-chip').forEach(c => c.classList.remove('selected'));
-    chip.classList.add('selected');
-    cantidadDados = parseInt(chip.dataset.cant);
-  });
-});
-document.querySelector('.dice-chip[data-cant="1"]').classList.add('selected');
-
-function seleccionarDado(caras) {
-  dadoActual = caras;
-  document.querySelectorAll('.btn-dice[data-caras]').forEach(btn => {
-    btn.classList.remove('active');
-    if(parseInt(btn.dataset.caras) === caras) btn.classList.add('active');
-  });
-}
-
-function seleccionarModo(modo) {
-  modoActual = modo;
-  document.querySelectorAll('.btn-mod-small[data-modo]').forEach(btn => {
-    btn.classList.remove('active-normal','active-ventaja','active-desventaja');
-    if(btn.dataset.modo === modo){
-      if(modo === 'normal') btn.classList.add('active-normal');
-      else if(modo === 'ventaja') btn.classList.add('active-ventaja');
-      else if(modo === 'desventaja') btn.classList.add('active-desventaja');
-    }
-  });
-}
-
-document.querySelector('.btn-mod-small[data-modo="normal"]').classList.add('active-normal');
-
-function tirarDado() {
-  const mod = parseInt(document.getElementById('dice-mod').value) || 0;
-  const cant = cantidadDados;
-  const resNum = document.getElementById('dice-num');
-  const resDetail = document.getElementById('dice-detail');
-  const resBox = document.getElementById('dice-resultado');
-  const btn = document.getElementById('btn-tirar');
-  btn.disabled = true;
-  resBox.classList.remove('natural-20','natural-1','con-ventaja','con-desventaja','landed');
-  resBox.classList.add('rolling');
-  resNum.textContent = '?';
-  resDetail.textContent = 'Tirando...';
-  const usarVentaja = modoActual === 'ventaja' && dadoActual !== 100;
-  const usarDesventaja = modoActual === 'desventaja' && dadoActual !== 100;
-  setTimeout(() => {
-    let tiradas = [], tiradas2 = [], total = 0, total2 = 0;
-    for(let i=0; i<cant; i++){ const t = Math.floor(Math.random()*dadoActual)+1; tiradas.push(t); total += t; }
-    if(usarVentaja || usarDesventaja){
-      for(let i=0; i<cant; i++){ const t = Math.floor(Math.random()*dadoActual)+1; tiradas2.push(t); total2 += t; }
-    }
-    resBox.classList.remove('rolling');
-    resBox.classList.add('landed');
-    let totalFinal = total + mod;
-    let detalleHTML = '';
-    if(usarVentaja || usarDesventaja){
-      const esV = usarVentaja;
-      const elegido = esV ? Math.max(total,total2) : Math.min(total,total2);
-      const descartado = esV ? Math.min(total,total2) : Math.max(total,total2);
-      const tEl = esV ? (total>=total2?tiradas:tiradas2) : (total<=total2?tiradas:tiradas2);
-      const tDes = esV ? (total>=total2?tiradas2:tiradas) : (total<=total2?tiradas2:tiradas);
-      totalFinal = elegido + mod;
-      const modTxt = mod !== 0 ? ` ${mod>=0?'+':'-'} ${Math.abs(mod)}` : '';
-      detalleHTML = `<span class="descartada">[${tDes.join(', ')}] = ${descartado}</span> vs <span class="elegida">[${tEl.join(', ')}] = ${elegido}</span>${modTxt} → ${totalFinal}`;
-      resBox.classList.add(esV?'con-ventaja':'con-desventaja');
-    } else {
-      detalleHTML = `${cant}d${dadoActual} [${tiradas.join(', ')}]`;
-      if (mod !== 0) detalleHTML += ` ${mod>=0?'+':'-'} ${Math.abs(mod)}`;
-    }
-    resNum.textContent = totalFinal;
-    if(dadoActual === 20 && cant === 1){
-      let tEl;
-      if(usarVentaja) tEl = Math.max(tiradas[0], tiradas2[0]);
-      else if(usarDesventaja) tEl = Math.min(tiradas[0], tiradas2[0]);
-      else tEl = tiradas[0];
-      if(tEl === 20){ resBox.classList.add('natural-20'); detalleHTML += ' ¡CRÍTICO!'; }
-      else if(tEl === 1){ resBox.classList.add('natural-1'); detalleHTML += ' ¡PIFIA!'; }
-    }
-    resDetail.innerHTML = detalleHTML;
-    reproducirSonidoDado();
-    btn.disabled = false;
-  }, 900);
-}
-
-function tirarPorcentaje() {
-  const resNum = document.getElementById('dice-num');
-  const resDetail = document.getElementById('dice-detail');
-  const resBox = document.getElementById('dice-resultado');
-  resBox.classList.remove('natural-20','natural-1','con-ventaja','con-desventaja','landed');
-  resBox.classList.add('rolling');
-  resNum.textContent = '?';
-  resDetail.textContent = 'Tirando...';
-  setTimeout(() => {
-    const decenas = Math.floor(Math.random()*10)*10;
-    const unidades = Math.floor(Math.random()*10);
-    const t = decenas + unidades;
-    const final = t === 0 ? 100 : t;
-    resBox.classList.remove('rolling');
-    resBox.classList.add('landed');
-    resNum.textContent = final + '%';
-    let txt = `d100 [${String(decenas).padStart(2,'0')} + ${unidades}] = ${final}%`;
-    if(final === 100){ resBox.classList.add('natural-20'); txt += ' ¡MÁXIMO!'; }
-    else if(final === 1){ resBox.classList.add('natural-1'); txt += ' ¡MÍNIMO!'; }
-    resDetail.textContent = txt;
-    reproducirSonidoDado();
-  }, 900);
-}
-
-(function initTema(){ const t = localStorage.getItem(KEY_TEMA); aplicarTema(t === 'light' ? 'light' : 'dark'); })();
-renderListaPersonajes();
-</script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js')
-        .then(() => console.log('Service Worker registrado'))
-        .catch((err) => console.log('Error SW:', err));
-    });
-  }
-</script>
+<script src="js/storage.js"></script>
+<script src="js/dnd55.js"></script>
+<script src="js/dice.js"></script>
+<script src="js/items.js"></script>
+<script src="js/character.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

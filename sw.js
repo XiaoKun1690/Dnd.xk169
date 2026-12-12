@@ -1,9 +1,9 @@
 const CACHE_NAME = 'dnd55-diario-v3';
 const ASSETS = [
   './', './index.html', './manual.html', './manifest.json',
-  './css/styles.css',
-  './js/app.js', './js/storage.js', './js/character.js',
-  './js/items.js', './js/dice.js', './js/dnd55.js',
+  './styles.css',
+  './app.js', './storage.js', './character.js',
+  './items.js', './dice.js', './dnd55.js',
   './icon-192.png', './icon-512.png'
 ];
 
@@ -21,11 +21,10 @@ self.addEventListener('activate', e => {
   self.clients.claim();
 });
 
-// Cache-first para assets, network-first para HTML
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   const esHTML = url.pathname.endsWith('/') || url.pathname.endsWith('.html');
-  
+
   if(esHTML){
     e.respondWith(
       fetch(e.request).then(res => {

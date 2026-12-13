@@ -21,7 +21,7 @@ Hoja de personaje completa, gestor de equipo y herramientas de mesa para tus par
 ### Online
 Accede directamente desde GitHub Pages:
 
-https://xiaokun1690.github.io/diario_dnd/
+https://xiaokun1690.github.io/Dnd.xk169/
 ### Instalar como app en el móvil
 1. Abre la URL en **Chrome** (Android) o **Safari** (iOS).
 2. Toca el menú → **"Instalar aplicación"** o **"Añadir a pantalla de inicio"**.

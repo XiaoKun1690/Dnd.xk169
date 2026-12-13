@@ -2,9 +2,14 @@ function cambiarTab(tab){
   document.querySelectorAll('.sidebar-btn[data-tab]').forEach(t => t.classList.remove('active'));
   const btn = document.querySelector(`.sidebar-btn[data-tab="${tab}"]`);
   if(btn) btn.classList.add('active');
-  ['personajes','estadisticas','dados','datos'].forEach(t => document.getElementById('tab-'+t).classList.add('hidden'));
-  document.getElementById('tab-'+tab).classList.remove('hidden');
+  ['personajes','notas','estadisticas','dados','datos'].forEach(t => {
+    const el = document.getElementById('tab-'+t);
+    if(el) el.classList.add('hidden');
+  });
+  const activo = document.getElementById('tab-'+tab);
+  if(activo) activo.classList.remove('hidden');
   if(tab === 'personajes') renderListaPersonajes();
+  if(tab === 'notas') renderNotas();
   if(tab === 'estadisticas') renderEstadisticas();
 }
 
@@ -56,4 +61,5 @@ function renderEstadisticas(){
   const t = localStorage.getItem(KEY_TEMA);
   aplicarTema(t === 'light' ? 'light' : 'dark');
   renderListaPersonajes();
+  renderNotas();
 })();

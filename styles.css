@@ -749,3 +749,51 @@ button:disabled{ opacity:.6; cursor:not-allowed; transform:none; }
   .hp-fields{ grid-template-columns:1fr 1fr; }
   .dice-num{ font-size:2.5rem; }
 }
+/* =========================================================
+   NOTAS DEL JUGADOR
+   ========================================================= */
+.nota-card{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-left:4px solid var(--gold);
+  border-radius:var(--radius-sm);
+  padding:12px 14px;
+  margin-bottom:10px;
+  transition:.2s;
+  min-width:0;
+}
+.nota-card:hover{ border-color:var(--muted); }
+
+.nota-header{
+  display:flex; justify-content:space-between; align-items:flex-start;
+  gap:8px; margin-bottom:6px; flex-wrap:wrap;
+}
+.nota-titulo{
+  margin:0; font-size:.95rem; color:var(--gold);
+  font-family:'Georgia',serif; font-weight:600;
+  word-break:break-word; min-width:0; flex:1;
+}
+.nota-fecha{
+  font-size:.7rem; color:var(--muted);
+  white-space:nowrap; flex-shrink:0;
+  background:var(--panel); padding:2px 8px; border-radius:12px;
+}
+.nota-contenido{
+  font-size:.85rem; color:var(--text);
+  line-height:1.5; white-space:pre-wrap; word-break:break-word;
+  margin-bottom:8px;
+}
+.nota-actions{
+  display:flex; gap:4px; justify-content:flex-end;
+}
+.nota-actions .btn-icon{
+  padding:4px 7px; border-radius:4px;
+}
+.nota-actions .btn-icon svg{
+  width:13px; height:13px;
+}
+
+@media (max-width:600px){
+  .nota-header{ flex-direction:column; align-items:flex-start; }
+  .nota-fecha{ align-self:flex-end; }
+}

@@ -583,5 +583,14 @@
 <script src="items.js"></script>
 <script src="character.js"></script>
 <script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(reg => console.log('[App] SW registrado:', reg.scope))
+      .catch(err => console.error('[App] Error SW:', err));
+  });
+}
+</script>
 </body>
 </html>
